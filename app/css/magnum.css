@@ -1,0 +1,62 @@
+/* Contato: folha de contato do álbum fechado. Mesa escura, tiras de filme, lápis vermelho. */
+#magnum{position:fixed;inset:0;z-index:64;background:#0a0a0a;color:#e9e5da;display:grid;grid-template-rows:auto minmax(0,1fr) auto;--rb:16px}
+#magnum .mg-defs{position:absolute;width:0;height:0}
+#magnum .esp{flex:1}
+
+/* barra: voltar, placar, filtro, duelo, corte */
+#mg-b{display:flex;align-items:center;gap:14px;padding:10px 16px;background:#161513;border-bottom:1px solid #2a2723;font:11px/1.2 var(--mono);color:#a59e90;white-space:nowrap;min-width:0}
+#magnum button{cursor:pointer;border:1px solid #4a463f;background:#24221f;color:#e9e5da;border-radius:4px;padding:7px 11px;font:500 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+#magnum button:hover{border-color:#a59e90}
+#magnum button.on{background:#e9e5da;color:#161513;border-color:#e9e5da}
+#magnum button:disabled{opacity:.35;cursor:default;border-color:#4a463f}
+#magnum button.corta{background:var(--lar);border-color:var(--lar);color:#fff}
+#magnum button.corta:disabled{background:#24221f;border-color:#4a463f;color:#e9e5da}
+.mg-t b{display:block;font:700 15px/1 var(--sans);letter-spacing:-.01em;color:#f3f1ea}
+.mg-t small{display:block;margin-top:4px;font:10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;max-width:26vw;overflow:hidden;text-overflow:ellipsis}
+.mg-pl{display:flex;align-items:flex-end;gap:16px;margin-left:10px;padding:5px 14px 6px;border:1px solid #2f2c27;border-radius:5px;background:#0e0d0c}
+.mg-c{display:grid;gap:3px;justify-items:start}
+.mg-c b,.mg-c input{font:600 20px/1 var(--mono);color:#f3f1ea;letter-spacing:-.02em}
+.mg-c i{font:9px/1 var(--mono);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:#8d877c}
+.mg-c.v b{color:#f0553a}
+.mg-c input{width:58px;padding:0 0 1px;border:0;border-bottom:1px dashed #6f695e;border-radius:0;background:none;outline:none;-moz-appearance:textfield}
+.mg-c input:focus{border-bottom:1px solid var(--lar)}
+.mg-c input::-webkit-inner-spin-button,.mg-c input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.mg-med{position:relative;align-self:center;width:120px;height:6px;border-radius:3px;background:#2a2723}
+.mg-med u{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:#e9e5da;transition:width .15s}
+.mg-med u.muito{background:#f0553a}
+.mg-med s{position:absolute;left:66.6667%;top:-4px;bottom:-4px;width:2px;background:#d6c79a}
+#mg-d{align-self:center;min-width:128px;font:11px/1 var(--mono);color:#a59e90}
+#mg-d.muito{color:#ff8f6b;font-weight:600}
+#mg-d.certo{color:#d6c79a;font-weight:600}
+.mg-tm{display:flex;align-items:center;gap:6px;text-transform:uppercase;letter-spacing:.06em;font-size:10.5px}
+.mg-tm input{width:84px}
+
+/* a folha */
+#mg-f{overflow-y:auto;outline:none}
+.mg-s{display:flex;flex-wrap:wrap;align-content:flex-start;row-gap:16px;padding:24px 28px 90px}
+.mg-nada{margin:60px 28px;font:12px/1.5 var(--mono);color:#8d877c}
+.mg-cap{flex:0 0 100%;margin:14px 0 -4px;font:500 10px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:#d6c79a}
+.mg-cap:first-child{margin-top:0}
+/* um quadro com o seu pedaço de filme: base escura e perfuração em cima e embaixo */
+.mg-q{position:relative;flex:none;padding:var(--rb) 5px;cursor:pointer;
+  background:repeating-linear-gradient(90deg,#060606 0 7px,transparent 7px 14px) 3px 2px/100% 5px no-repeat,
+    repeating-linear-gradient(90deg,#060606 0 7px,transparent 7px 14px) 3px calc(100% - 2px)/100% 5px no-repeat,#1a1816}
+.mg-j{position:relative;overflow:hidden;background:#000}
+.mg-j img{display:block;width:100%;height:100%;object-fit:contain}
+.mg-e{position:absolute;font:600 7px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.1em;color:#d6c79a;opacity:.7;white-space:nowrap;pointer-events:none}
+.mg-e.t{left:9px;top:8px;right:6px;overflow:hidden;text-transform:uppercase}
+.mg-e.n{left:7px;bottom:8px}
+.mg-e.a{right:8px;bottom:8px}
+.mg-l{position:absolute;left:5px;top:var(--rb);overflow:visible;pointer-events:none;z-index:2}
+.mg-q:hover .mg-j{outline:1px solid rgba(255,255,255,.4)}
+.mg-q.foco{background-color:#3b372f;outline:1px solid #e9e5da;outline-offset:-1px;z-index:1}
+.mg-q.foco .mg-e{opacity:1;color:#f3f1ea}
+
+/* pé: as teclas */
+#mg-p{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:8px 16px;background:#161513;border-top:1px solid #2a2723;font:10.5px/1.2 var(--mono);color:#a59e90}
+#mg-desc{color:#8d877c}
+
+/* duelo: usa o #comp (comparar lado a lado) com as teclas do Contato */
+#comp.mg-du .cp-g figure.f1{border-color:#e3412b}
+#comp.mg-du .mg-dn{color:#ff8f6b;text-transform:uppercase;letter-spacing:.1em}
+#comp.mg-du header kbd{margin-left:8px}

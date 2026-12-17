@@ -1,0 +1,8 @@
+# a configuração e os dados de cada um ficam fora do git
+config.json
+.venv/
+__pycache__/
+app/cache/
+nativo/saida/
+*.log
+.DS_Store

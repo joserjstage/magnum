@@ -1,0 +1,53 @@
+/* J.R.J · Arquivo (v3) · ordem: a mesa de luz do álbum fechado. Cores e letras de app.css. */
+.od{padding-bottom:48px}
+
+/* régua de cima: contador, ordenações, mover */
+.od-tb{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:10px 0;background:var(--mesa);border-bottom:1px solid #c5bfb1}
+.od-tb button{cursor:pointer;border:1px solid #b9b2a2;background:var(--mold);border-radius:3px;padding:6px 10px;font:500 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.od-tb button:hover{border-color:var(--tinta)}
+.od-tb button:active{background:var(--tinta);color:var(--papel)}
+.od-g{display:inline-flex;align-items:center}
+.od-g em{font:10.5px/1 var(--mono);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--cinza);margin-right:8px}
+.od-g button{border-radius:0;margin-left:-1px}
+.od-g em + button{border-radius:3px 0 0 3px;margin-left:0}
+.od-g button:last-child{border-radius:0 3px 3px 0}
+.od-cont{display:inline-flex;align-items:baseline;gap:7px;padding:6px 9px 5px;border-radius:3px;background:var(--tinta);color:var(--papel);font:11px/1 var(--mono);box-shadow:inset 0 1px 3px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.6)}
+.od-cont b{font:600 15px/1 var(--mono);letter-spacing:.14em}
+.od-cont i{font-style:normal;color:#bdb6a6;letter-spacing:.06em}
+.od-cont.muito b{color:#ff9a6b}
+.od-txt{font:11px/1.3 var(--mono);color:var(--cinza)}
+.od-cont.muito + .od-txt{color:var(--lar2);font-weight:600}
+.od-dica{margin-left:auto;font:11px/1.5 var(--mono);color:var(--cinza)}
+
+/* o vidro aceso */
+.od-vidro{display:flex;flex-wrap:wrap;align-items:flex-start;gap:26px 20px;margin:18px 4px 0;padding:26px 24px 34px;border-radius:4px;min-height:240px;
+  background-color:#f6f4ee;
+  background-image:linear-gradient(rgba(140,130,110,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(140,130,110,.13) 1px,transparent 1px),radial-gradient(120% 90% at 50% 30%,#fffefb 0%,#f8f6f0 50%,#ecebe5 100%);
+  background-size:100px 100px,100px 100px,100% 100%;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.28),inset 0 2px 7px rgba(0,0,0,.2),0 0 0 4px #d6d1c4,0 0 0 5px #b9b2a2}
+.od-w{position:relative;flex:none}
+.od .c{position:relative;left:auto!important;top:auto;scroll-margin:84px 0 28px}
+.od-n{position:absolute;left:0;right:0;bottom:5px;text-align:center;font:600 12px/1 var(--mono);letter-spacing:.12em;color:var(--tinta);pointer-events:none}
+.od-mais{position:absolute;left:-6px;top:-15px;z-index:2;cursor:pointer;border:1px solid #b9b2a2;background:var(--mold);border-radius:3px;padding:3px 6px;font:500 9px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--cinza);opacity:0;transition:opacity .1s}
+.od-w:hover .od-mais{opacity:1}
+.od-mais:hover{border-color:var(--lar);color:var(--lar2)}
+body.arrastando .od-mais{display:none}
+.od-nada{flex:0 0 100%;margin:40px 0;text-align:center;font:12px/1.4 var(--mono);color:var(--cinza)}
+
+/* capítulo: tira de papel vegetal em cima do vidro */
+.od .cab.cap{position:static;flex:0 0 100%;height:auto;display:flex;align-items:center;justify-content:flex-start;gap:12px;margin:10px 0 -6px;padding:10px 14px;border:0;border-radius:2px;
+  background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(246,243,236,.6));box-shadow:0 1px 0 rgba(0,0,0,.07),0 6px 18px -12px rgba(0,0,0,.4)}
+.od .cab.cap:first-child{margin-top:0}
+.od-veg{flex:none;width:22px;height:2px;background:var(--lar)}
+.od .cab.cap b{font:600 17px/1.1 var(--sans);letter-spacing:-.01em;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.od .cab.cap b:hover{color:var(--lar2)}
+.od .cab.cap small{font:10.5px/1 var(--mono);color:var(--cinza);white-space:nowrap}
+.od .cab.cap .cab-ac{margin-left:auto}
+.od .lvz{position:static;flex:0 0 100%}
+
+/* onde o volume vira */
+.od-vol{flex:0 0 100%;display:flex;align-items:baseline;gap:10px;margin:8px 0 -8px;padding-top:7px;border-top:2px solid var(--lar)}
+.od-vol:first-child{margin-top:0}
+.od-vol b{font:600 10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--lar2)}
+.od-vol small{font:10.5px/1 var(--mono);color:var(--cinza)}
+.od-pe{margin:20px 6px 0;font:11px/1.5 var(--mono);color:var(--cinza)}

@@ -1,0 +1,67 @@
+/* J.R.J · Arquivo (v3) · a estante: um móvel de nichos, um por ano; os livros de pé, pela lombada. O livro aberto se folheia.
+   Desenho trazido do app antigo (mesa.css, .es-*): mesmas cores de livro (a paleta das pastas), mesmas medidas de lombada. */
+
+/* a entrada na coluna dos anos: uma lombada deitada, logo abaixo da marca */
+.it.an.es-ir{position:relative;display:block;margin:-4px 0 12px;padding:7px 8px 7px 12px;border-radius:2px;background:#2a2825;color:#f2efe6;font:600 11.5px/1.1 var(--sans);letter-spacing:.01em;
+  box-shadow:inset 4px 0 0 #b16d51,inset 0 1px 0 rgba(255,255,255,.12),0 1px 2px rgba(0,0,0,.3)}
+.it.an.es-ir i{color:#bdb6a6}
+.it.an.es-ir:hover{background:#3a3632}
+.it.an.es-ir.on{background:#2a2825;color:#f2efe6;box-shadow:inset 4px 0 0 var(--lar),inset 0 1px 0 rgba(255,255,255,.12),0 1px 2px rgba(0,0,0,.3)}
+
+/* ---------- a tela: fica ao lado da coluna dos anos ---------- */
+#estante{position:fixed;inset:0 0 0 88px;z-index:50;overflow-y:auto;background:var(--papel);color:#211b12}
+.es{min-height:100vh;padding:36px 48px 60px}
+.es-cab{margin-bottom:26px}
+.es-cab h1{margin:0;font:600 54px/.95 var(--sans);letter-spacing:-.045em}
+.es-cab h1 span{color:#a39d90;font-weight:500}
+
+/* o móvel: montantes e prateleiras claros, o fundo de cada nicho na sombra */
+.es-movel{display:grid;gap:0;padding:10px;border-radius:3px;background:#cfc8b6;
+  background-image:linear-gradient(90deg,rgba(255,255,255,.28),transparent 10px,transparent calc(100% - 10px),rgba(0,0,0,.1));
+  box-shadow:0 0 0 .5px rgba(0,0,0,.25),0 30px 50px -30px rgba(0,0,0,.5)}
+.es-nicho{margin:0;display:flex;flex-direction:column;border:5px solid #cfc8b6}
+/* a prateleira: os livros descem para a linha de baixo quando não cabem, e cada linha tem a sua tábua */
+.es-pr{--linha-h:244px;--tabua:12px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--tabua) 2px;min-height:var(--linha-h);padding:0 16px;
+  background:
+    repeating-linear-gradient(180deg,transparent 0 var(--linha-h),#e6e1d3 var(--linha-h) calc(var(--linha-h) + 1px),#d8d2c1 calc(var(--linha-h) + 1px) calc(var(--linha-h) + var(--tabua) - 1px),rgba(0,0,0,.35) calc(var(--linha-h) + var(--tabua) - 1px) calc(var(--linha-h) + var(--tabua))),
+    repeating-linear-gradient(180deg,rgba(0,0,0,.3) 0,rgba(0,0,0,.08) 26px,transparent 70px,transparent calc(var(--linha-h) + var(--tabua))),
+    linear-gradient(90deg,rgba(0,0,0,.2),transparent 18px,transparent calc(100% - 18px),rgba(0,0,0,.2)),
+    #bdb5a1}
+.es-vao{flex:none;height:var(--linha-h);display:flex;align-items:flex-end}
+.es-nicho h2{display:flex;align-items:baseline;gap:8px;margin:0;padding:7px 12px 8px;background:#e6e1d3;box-shadow:0 -1px 0 rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.6);font:600 15px/1 var(--sans);letter-spacing:-.02em;color:#211b12}
+.es-nicho h2 span{font:10px/1 var(--mono);color:#655d4e}
+.es-nicho.vz h2{font:500 10px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#655d4e}
+
+/* a lombada: pano, com a etiqueta do título de pé */
+.es-lb.c0{--c:#e9a64a;--ink:#211b12}.es-lb.c1{--c:#a8a585;--ink:#211b12}.es-lb.c2{--c:#dedad0;--ink:#211b12}.es-lb.c3{--c:#b9c3bb;--ink:#211b12}.es-lb.c4{--c:#2a2825;--ink:#f2efe6}
+.es-lb{flex:none;width:var(--w);height:var(--h);border:0;padding:10px 0 8px;border-radius:2px 2px 0 0;color:var(--ink,#211b12);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  background-color:var(--c);
+  background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.045) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px);
+  box-shadow:inset 2px 0 0 rgba(255,255,255,.22),inset -3px 0 4px rgba(0,0,0,.22),inset 0 -14px 0 -11px color-mix(in srgb,var(--ink) 45%,transparent),0 0 0 .5px rgba(0,0,0,.35);transition:transform .16s ease}
+.es-lb:hover,.es-lb:focus-visible{transform:translateY(-12px);outline:0}
+.es-lt{writing-mode:vertical-rl;transform:rotate(180deg);font:600 12px/1 var(--sans);letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:calc(var(--h) - 46px)}
+.es-ln{font:9px/1 var(--mono);opacity:.7}
+
+/* ---------- o livro aberto ---------- */
+.esl{width:min(1280px,96vw);height:94vh;max-width:none;max-height:none;padding:0;border:0;border-radius:3px;background:#1b1a18;color:#f2efe6;overflow:hidden;user-select:none}
+.esl[open]{display:flex;flex-direction:column}
+.esl::backdrop{background:rgba(10,9,8,.8)}
+.esl header{display:flex;align-items:baseline;gap:12px;padding:14px 18px}
+.esl header b{font:600 17px/1.2 var(--sans)}
+.esl header small,#esln{font:11px/1 var(--mono);opacity:.65}
+#esln{min-width:64px;text-align:right}
+.esl .sp{flex:1}
+.esl-m{flex:1;min-height:0;display:flex;align-items:center;gap:6px;padding:0 6px}
+.esl-m img{flex:1;min-width:0;height:100%;object-fit:contain;cursor:pointer}
+.esl-m img:not([src]){visibility:hidden}
+.esl-v{flex:none;width:44px;height:120px;border:0;border-radius:2px;background:#2b2926;color:#f2efe6;font-size:28px;cursor:pointer}
+.esl-v:hover{background:#3a3733}
+.esl footer{display:flex;flex-wrap:wrap;gap:4px;padding:12px 18px;margin:0}
+/* as teclas: as do aparelho (a barra de etapas do álbum fechado) */
+.es-t{display:inline-block;height:26px;padding:0 11px;border:0;border-radius:4px;background:#2a2723;color:#d8d2c4;font:500 10.5px/26px var(--mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer;
+  box-shadow:0 1px 0 rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.07)}
+.es-t:hover{background:#34302b}
+.es-t.off,.es-t:disabled{color:#5d584f;background:#22201d;cursor:default;box-shadow:none}
+.es-t.lixo{margin-left:auto}
+.es-t.lixo:hover{background:var(--lar);color:#fff}
+.es-t:focus-visible,.esl-v:focus-visible{outline:1px solid var(--lar);outline-offset:1px}

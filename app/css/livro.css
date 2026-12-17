@@ -1,0 +1,44 @@
+/* J.R.J · Arquivo (v3) · o livro: o seletor de fonte na Ficha da mesa */
+.lv-fl select{font:13px/1.4 var(--fd);color:var(--ink);background:#fbf9f3;border:1px solid var(--rule);border-radius:3px;padding:5px 7px;width:100%;box-sizing:border-box}
+.lv-fl select:focus{outline:0;border-color:var(--sel);background:#fff}
+
+/* ---------- o Laboratório: a entrada na coluna dos anos e a tela dos envelopes ---------- */
+.it.an.lb-ir{position:relative;display:block;margin:-6px 0 12px;padding:7px 8px 7px 12px;border-radius:2px;background:#c8ad84;color:#2b241c;font:600 11.5px/1.1 var(--sans);letter-spacing:.01em;
+  box-shadow:inset 4px 0 0 #7a3a22,inset 0 1px 0 rgba(255,255,255,.3),0 1px 2px rgba(0,0,0,.3)}
+.it.an.lb-ir i{color:#5b4a36}
+.it.an.lb-ir:hover{background:#d3b990}
+.it.an.lb-ir.on{background:#c8ad84;color:#2b241c;box-shadow:inset 4px 0 0 var(--lar),inset 0 1px 0 rgba(255,255,255,.3),0 1px 2px rgba(0,0,0,.3)}
+#labo{position:fixed;inset:0 0 0 88px;z-index:50;overflow-y:auto;background:var(--papel);color:#211b12}
+.lb{min-height:100vh;padding:36px 48px 60px}
+.lb-cab{margin-bottom:22px}
+.lb-cab h1{margin:0;font:600 54px/.95 var(--sans);letter-spacing:-.045em}
+.lb-cab h1 span{color:#a39d90;font-weight:500}
+.lb-fila{margin:0 0 18px;font:500 10px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--lar2)}
+.lb-ano{margin:0 0 34px}
+.lb-ano h2{display:flex;align-items:baseline;gap:10px;margin:0 0 14px;padding-bottom:8px;border-bottom:1px solid var(--linha);font:600 22px/1 var(--sans);letter-spacing:-.02em}
+.lb-ano h2 span{font:500 10px/1 var(--mono);letter-spacing:.14em;color:var(--cinza)}
+.lb-ano h2 button{margin-left:auto}
+.lb-gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px 20px}
+#labo button{font:500 10.5px/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:#2b241c;cursor:pointer;border:1px solid rgba(60,45,30,.5);background:rgba(255,255,255,.34);border-radius:3px;padding:7px 10px}
+#labo button:hover{border-color:var(--tinta);background:rgba(255,255,255,.6)}
+#labo button:disabled{opacity:.38;cursor:default;border-color:rgba(60,45,30,.5);background:rgba(255,255,255,.34)}
+.lb-ano h2 button{background:#c8ad84!important;border-color:#a98c60!important}
+.lb-e{position:relative;padding:28px 16px 13px;color:#2b241c;border-radius:3px;
+  background:repeating-linear-gradient(93deg,rgba(90,60,30,.04) 0 1px,transparent 1px 4px),linear-gradient(180deg,rgba(255,255,255,.1),rgba(0,0,0,.06)),#c8ad84;
+  box-shadow:0 1px 0 rgba(255,255,255,.28) inset,0 18px 30px -22px rgba(0,0,0,.7),0 2px 4px rgba(0,0,0,.22)}
+.lb-e::before{content:'';position:absolute;left:0;right:0;top:0;height:14px;border-bottom:1px dashed rgba(60,45,30,.45);background:rgba(0,0,0,.06);border-radius:3px 3px 0 0}
+.lb-lab{margin:0 0 7px;display:flex;justify-content:space-between;gap:10px;font:600 9px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:#5b4a36}
+.lb-e h3{margin:0 112px 10px 0;min-height:34px;font:700 15px/1.15 var(--sans);letter-spacing:-.015em;color:#1f1912;overflow-wrap:anywhere}
+.lb-car{position:absolute;right:14px;top:48px;transform:rotate(-8deg);padding:5px 9px 4px;border:2.4px solid currentColor;border-radius:4px;font:700 12px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;opacity:.8;mix-blend-mode:multiply;pointer-events:none;color:#a2311b}
+.lb-e.nafila .lb-car,.lb-e.novo .lb-car{color:#5b4a36}.lb-e.revelando .lb-car{color:#a9441a}.lb-e.erro .lb-car{color:#7a1d10}
+.lb-e dl{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:6px 10px;margin:0 0 9px;padding:7px 9px;background:rgba(255,253,246,.55);border:1px solid rgba(60,45,30,.25);border-radius:2px}
+.lb-e dl div{opacity:.45}.lb-e dl div.on{opacity:1}
+.lb-e dt{font:600 8px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#6d5a44;margin-bottom:4px}
+.lb-e dd{margin:0;font:500 11px/1.1 var(--mono);color:#1f1912;white-space:nowrap}
+.lb-pr{height:5px;background:rgba(60,45,30,.2);border-radius:3px;overflow:hidden;margin:2px 0 5px}
+.lb-pr i{display:block;height:100%;background:var(--lar2);transition:width .5s}
+.lb-e.nafila .lb-pr i{width:100%!important;background:repeating-linear-gradient(90deg,rgba(60,45,30,.35) 0 6px,transparent 6px 12px)}
+.lb-fase{margin:0;min-height:15px;font:11px/1.35 var(--mono);color:#4a3c2c}
+.lb-erros{margin:4px 0 0;font:11px/1.4 var(--sans);color:#7a1d10;overflow-wrap:anywhere;user-select:text}
+.lb-ac{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.lb-sp{flex:1}
+.it.an.lb-ir{padding-left:9px;padding-right:2px}.it.an.lb-ir span{font-size:8px;letter-spacing:-.03em;overflow:visible;text-overflow:clip}

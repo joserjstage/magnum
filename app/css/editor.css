@@ -1,0 +1,57 @@
+/* Editor: a proposta do álbum fechado. Prova de contato em papel sobre a mesa, anotada a lápis. */
+#editor{position:fixed;inset:0;z-index:64;background:#1a1816;color:#e9e5da;display:grid;grid-template-rows:auto minmax(0,1fr);--mao:Caveat,"Bradley Hand","Noteworthy","Chalkboard SE",cursive}
+#editor .ed-defs{position:absolute;width:0;height:0}
+#editor .esp{flex:1}
+
+/* barra: voltar, placar, aceitar */
+#ed-b{display:flex;align-items:center;gap:14px;padding:10px 16px;background:#161513;border-bottom:1px solid #2a2723;font:11px/1.2 var(--mono);color:#a59e90;white-space:nowrap;min-width:0}
+#editor button{cursor:pointer;border:1px solid #4a463f;background:#24221f;color:#e9e5da;border-radius:4px;padding:7px 11px;font:500 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+#editor button:hover{border-color:#a59e90}
+#editor button.forte{background:var(--lar);border-color:var(--lar);color:#fff}
+#editor button:disabled{opacity:.35;cursor:default;background:#24221f;border-color:#4a463f;color:#e9e5da}
+.ed-t b{display:block;font:700 15px/1 var(--sans);letter-spacing:-.01em;color:#f3f1ea}
+.ed-t small{display:block;margin-top:4px;font:10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;max-width:30vw;overflow:hidden;text-overflow:ellipsis}
+.ed-pl{display:flex;align-items:flex-end;gap:16px;margin-left:10px;padding:5px 14px 6px;border:1px solid #2f2c27;border-radius:5px;background:#0e0d0c}
+.ed-c{display:grid;gap:3px;justify-items:start}
+.ed-c b{font:600 20px/1 var(--mono);color:#f3f1ea;letter-spacing:-.02em}
+.ed-c i{font:9px/1 var(--mono);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:#8d877c}
+.ed-c.ed-cv b{color:#f0553a}
+.ed-tm{display:flex;align-items:center;gap:6px;text-transform:uppercase;letter-spacing:.06em;font-size:10.5px}
+.ed-tm input{width:84px}
+
+/* a folha de papel */
+#ed-f{overflow-y:auto;outline:none;padding:26px 28px 80px}
+.ed-papel{position:relative;max-width:1500px;margin:0 auto;padding:22px 34px 46px;color:#2b2925;border-radius:2px;
+  background:
+    repeating-linear-gradient(0deg,rgba(120,105,80,.035) 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(90deg,rgba(120,105,80,.03) 0 1px,transparent 1px 4px),
+    linear-gradient(180deg,#f6f3ea,#efeadd);
+  box-shadow:0 1px 0 #fff inset,0 18px 50px rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.4)}
+.ed-cabeca{display:flex;justify-content:space-between;gap:20px;padding-bottom:9px;border-bottom:1px solid #cfc8b6;font:500 9px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:#8d8676}
+.ed-seq{max-width:860px;margin:16px 0 4px 6px;font:500 25px/1.18 var(--mao);color:#3a3732;transform:rotate(-.5deg);transform-origin:0 50%}
+.ed-s{display:flex;flex-wrap:wrap;align-items:flex-start;gap:20px 14px;margin-top:20px}
+.ed-cap{flex:0 0 100%;margin:16px 0 -6px 2px;font:600 30px/1 var(--mao);color:#c8362c;transform:rotate(-1.2deg);transform-origin:0 50%}
+.ed-cap::after{content:"";display:block;width:min(240px,60%);height:5px;margin-top:1px;border-top:2px solid #c8362c;border-radius:50%;opacity:.75;transform:rotate(.6deg)}
+.ed-cap:first-child{margin-top:4px}
+
+/* um quadro: a cópia de contato, o número e a anotação */
+.ed-q{position:relative;flex:none;margin:0}
+.ed-i{display:block;width:100%;height:100%;overflow:hidden}
+.ed-j{position:relative;background:#0b0b0a;outline:3px solid #0b0b0a;box-shadow:0 1px 2px rgba(0,0,0,.35)}
+.ed-j img{display:block;width:100%;height:100%;object-fit:contain}
+.ed-l{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;z-index:2}
+.ed-q figcaption{display:flex;align-items:baseline;gap:7px;margin-top:8px;min-height:22px}
+.ed-q figcaption b{flex:none;font:600 9.5px/1 var(--mono);letter-spacing:.06em;color:#6f6858}
+.ed-q figcaption b.ed-bx{color:#c8362c}
+.ed-m{margin:0;font:500 18px/1.02 var(--mao);color:#4a463f;transform:rotate(-1deg);transform-origin:0 50%;overflow-wrap:anywhere}
+.ed-m.ed-mc{color:#c8362c}
+.ed-m.ed-ma{color:#c8362c;font-weight:600}
+.ed-q.ed-fora,.ed-q.ed-dev{cursor:pointer}
+.ed-q.ed-fora .ed-j img{opacity:.5;filter:grayscale(.25)}
+.ed-q.ed-fora:hover .ed-j img{opacity:.85}
+.ed-q.ed-dev .ed-l:not(.ed-lv){opacity:.22}
+.ed-q.ed-dev .ed-m.ed-mc{text-decoration:line-through;opacity:.55}
+.ed-q.ed-nova .ed-j{outline-color:#8d8676}
+
+/* o botão na barra do álbum quando não há proposta */
+#barra button.ed-sem{opacity:.45;cursor:default}

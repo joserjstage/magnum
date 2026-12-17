@@ -1,0 +1,173 @@
+/* J.R.J · Arquivo (v3) · mesa: a prancheta virada mesa de luz, trazida de app/mesa.css.
+   Ferramentas à esquerda, o vidro aceso na moldura de madeira, a caixa de cromos à direita. Cores e letras de css/app.css. */
+body.mz-on #grade{overflow:hidden}
+body.mz-on #pista{margin:0;height:100%}
+body.mz-on #barra .b2{display:none}
+
+.mz{--paper:var(--papel);--paper2:var(--mesa);--ink:var(--tinta);--muted:var(--cinza);--rule:var(--linha);--terra:var(--lar2);--sel:var(--lar);
+  --fd:var(--sans);--fm:var(--mono);--mao:"Caveat","Bradley Hand","Noteworthy","Marker Felt",cursive;
+  height:100%;display:grid;grid-template-columns:64px minmax(0,1fr) var(--cxw,270px);grid-template-rows:auto minmax(0,1fr) 26px;background:var(--paper);color:var(--ink);font:13px/1.4 var(--fd)}
+.mz button{font:inherit;color:inherit}
+.mz-sp{flex:1}
+/* a aba de pasta com o nome do álbum, e o rodapé de estado */
+.mz-faixa{grid-column:1/-1;display:flex;align-items:flex-end;padding:6px 16px 0;background:var(--paper2);border-bottom:1px solid var(--rule)}
+.mz-aba{position:relative;padding:7px 32px 7px 12px;border:0;border-radius:7px 0 0 0;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 100%,0 100%);background:var(--paper);color:var(--ink);font:600 12.5px/1.15 var(--fd);letter-spacing:-.01em;white-space:nowrap;cursor:default;margin-bottom:-1px}
+.mz-aba small{font:500 10px var(--fm);color:var(--muted);margin-left:4px;letter-spacing:0}
+.mz-est{grid-column:1/-1;display:flex;align-items:center;gap:16px;padding:0 14px;border-top:1px solid var(--rule);font:10.5px/1 var(--fm);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:var(--paper);overflow:hidden;white-space:nowrap}
+.mz-est b{color:var(--ink);font-weight:500}
+
+/* caixa de ferramentas */
+.mz-caixa{display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 0;border-right:1px solid var(--rule);background:var(--paper);min-height:0;overflow:hidden}
+.mz-fer{width:56px;flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;border-radius:4px;padding:7px 0 5px;cursor:pointer}
+@media (max-height:820px){.mz-fer{padding:4px 0 3px}.mz-fer svg{width:19px;height:19px}}
+.mz-fer svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}
+.mz-fer span{font:8.5px/1 var(--fm);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.mz-fer:hover{background:var(--paper2)}.mz-fer:focus-visible{outline:2px solid var(--sel)}
+.mz-fer.on{background:#e9e7e1}.mz-fer.on svg{stroke:var(--sel)}.mz-fer.on span{color:var(--ink)}
+
+/* o vidro aceso, dentro da moldura de madeira da prancheta */
+.mz-vidro{position:relative;overflow:hidden;min-height:0;cursor:default;touch-action:none;
+  background:#b88f5e linear-gradient(90deg,rgba(0,0,0,.06),transparent 30%,rgba(255,255,255,.05) 60%,rgba(0,0,0,.05));padding:14px}
+.mz-vidro::before{content:'';position:absolute;inset:14px;border-radius:3px;pointer-events:none;
+  background:radial-gradient(110% 80% at 50% 40%,#fffefb 0%,#f8f6f0 45%,#ecebe5 100%);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.25),inset 0 2px 6px rgba(0,0,0,.25),0 1px 0 rgba(255,255,255,.4)}
+.mz-vidro::after{content:'';position:absolute;inset:14px;pointer-events:none;border-radius:3px;opacity:.55;
+  background-image:linear-gradient(rgba(140,130,110,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(140,130,110,.18) 1px,transparent 1px),
+  linear-gradient(rgba(140,130,110,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(140,130,110,.08) 1px,transparent 1px);
+  background-size:calc(100px*var(--z,1)) calc(100px*var(--z,1)),calc(100px*var(--z,1)) calc(100px*var(--z,1)),calc(20px*var(--z,1)) calc(20px*var(--z,1)),calc(20px*var(--z,1)) calc(20px*var(--z,1))}
+.mz.apagada .mz-vidro::before{background:#2b2a28;box-shadow:inset 0 0 0 1px #000,inset 0 2px 10px rgba(0,0,0,.6)}
+.mz.apagada .mz-vidro::after{opacity:.12}
+.mz-vidro.pan{cursor:grabbing}
+.mz-mundo{position:absolute;left:0;top:0;transform-origin:0 0;z-index:1}
+
+/* barra de comando: Mesa e Caixa na mesma linha, mesma altura, mesmas teclas */
+.mz .te{height:40px;box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:0 14px;background:var(--paper);border-bottom:1px solid var(--rule);white-space:nowrap}
+.mz-vgt.te{position:absolute;top:0;left:0;right:0;z-index:5;cursor:default}
+.mz .te b{display:flex;align-items:baseline;gap:7px;margin-right:4px;font:600 10.5px/1 var(--fm);letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+.mz .te b i{font-style:normal;font-weight:500;color:var(--sel);letter-spacing:.04em}
+.mz .zbar{display:inline-flex;align-items:center;gap:4px}
+.mz .zb-pm{display:inline-flex;gap:3px}
+.mz .zbar button{height:24px;min-width:24px;margin:0;padding:0 9px;border:0;border-radius:4px;background:#f7f3ea;color:var(--ink);cursor:pointer;
+  box-shadow:0 0 0 .5px rgba(0,0,0,.3),0 1.5px 0 rgba(0,0,0,.14),inset 0 .5px 0 #fff;font:500 9.5px/24px var(--fm);letter-spacing:.1em;text-transform:uppercase}
+.mz .zb-pm button{width:24px;padding:0;font:400 14px/24px var(--fm)}
+.mz .zbar button:hover{background:#fffdf8}
+.mz .zbar button:active{transform:translateY(1px);box-shadow:0 0 0 .5px rgba(0,0,0,.3),0 .5px 0 rgba(0,0,0,.14)}
+.mz .te-sp{flex:1}
+.mz .te-lcd{font:500 10px var(--fm);letter-spacing:.06em;color:var(--muted);overflow:hidden;text-overflow:ellipsis;min-width:0}
+
+/* cromo: moldura de cromo 5×5 */
+.mz-cr{position:absolute;left:0;top:0;width:150px;height:150px;border-radius:7px;cursor:grab;user-select:none;display:grid;place-items:center;
+  background:linear-gradient(160deg,#fbfaf6,#ebe8e0);box-shadow:0 0 0 .5px rgba(0,0,0,.25),0 1px 1px rgba(0,0,0,.18),0 4px 10px -4px rgba(0,0,0,.35);
+  transition:box-shadow .15s ease}
+.mz-cr.lev{cursor:grabbing;box-shadow:0 0 0 .5px rgba(0,0,0,.3),0 18px 34px -10px rgba(0,0,0,.5);z-index:5}
+.mz-cr.sel{box-shadow:0 0 0 2px var(--sel),0 4px 12px -4px rgba(0,0,0,.4)}
+.mz-jan{position:relative;overflow:hidden;border-radius:1px;background:#000;box-shadow:inset 0 0 0 1px rgba(0,0,0,.5),0 0 0 1.5px #d9d5cb,0 0 0 2px rgba(0,0,0,.15)}
+.mz-jan img,.mz-k-j img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.mz .dl-jan{position:absolute;inset:0;overflow:hidden;left:0!important;top:0!important;width:100%!important;height:100%!important;pointer-events:none}
+.mz-cr-t{position:absolute;top:8px;left:0;right:0;text-align:center;font:500 6.5px/1 var(--fd);letter-spacing:.32em;color:#8f887a}
+.mz-cr-n{position:absolute;bottom:7px;left:0;right:0;text-align:center;font:500 8px/1 var(--fm);letter-spacing:.14em;color:#8f887a}
+.mz-cr-ab{position:absolute;top:2px;right:8px;font:600 15px/1 var(--mao);color:var(--sel);transform:rotate(4deg)}
+.mz-cr-o{position:absolute;bottom:2px;right:9px;font:600 22px/1 var(--mao);color:var(--terra);transform:rotate(-6deg)}
+.mz-giro{position:absolute;top:-22px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#fff;border:1.5px solid var(--sel);cursor:alias;display:none}
+.mz-giro::after{content:'';position:absolute;left:50%;top:12px;width:1px;height:10px;background:var(--sel)}
+.mz-cr.sel .mz-giro,.mz-ad:hover>.mz-giro,.mz-ad:focus-within>.mz-giro{display:block}
+
+/* adesivos com fita */
+.mz-ad{position:absolute;left:0;top:0;z-index:3;width:180px;min-height:150px;padding:28px 16px 18px;cursor:grab;user-select:none;
+  background:linear-gradient(170deg,#f6e9a8,#efdf93);box-shadow:0 1px 1px rgba(0,0,0,.12),0 10px 18px -10px rgba(0,0,0,.45)}
+.mz-ad::after{content:'';position:absolute;right:0;bottom:0;width:26px;height:26px;pointer-events:none;background:linear-gradient(135deg,rgba(0,0,0,.08),rgba(255,255,255,.35) 50%,rgba(0,0,0,0) 51%)}
+.mz-ad-ini,.mz-ad-fim,.mz-ad.c1{background:linear-gradient(170deg,#efd3b8,#e6c3a2)}
+.mz-ad.c2{background:linear-gradient(170deg,#d9e3c4,#cbd8b2)}
+.mz-ad.c3{background:linear-gradient(170deg,#cfdde6,#bfd0dc)}
+.mz-ad.lev{cursor:grabbing;z-index:7;box-shadow:0 20px 30px -12px rgba(0,0,0,.5)}
+.mz-fita{position:absolute;top:-9px;left:50%;width:74px;height:20px;margin-left:-37px;transform:rotate(-3deg);background:rgba(245,240,225,.62);box-shadow:0 0 0 .5px rgba(0,0,0,.08)}
+.mz-ad-r{position:absolute;top:10px;left:16px;font:500 8.5px/1 var(--fm);letter-spacing:.18em;text-transform:uppercase;color:rgba(33,27,18,.55)}
+.mz-ad-t,.mz-ad-s{font:500 22px/1.15 var(--mao);color:#2a2116;outline:0;min-height:80px;cursor:text;white-space:pre-wrap;word-break:break-word;user-select:text;-webkit-user-select:text}
+.mz-ad-t[data-ph]:empty::before{content:attr(data-ph);color:rgba(33,27,18,.35)}
+.mz-ad-x{position:absolute;top:4px;right:6px;background:none;border:0;padding:0 2px;font-size:16px;line-height:1;color:rgba(33,27,18,.45);cursor:pointer;opacity:0}
+.mz-ad:hover .mz-ad-x,.mz-ad:focus-within .mz-ad-x{opacity:1}
+.mz-ad-c{position:absolute;left:14px;bottom:6px;display:none;gap:5px}
+.mz-ad:hover .mz-ad-c,.mz-ad:focus-within .mz-ad-c{display:flex}
+.mz-ad-c button{width:11px;height:11px;padding:0;border:0;border-radius:50%;cursor:pointer;box-shadow:0 0 0 .5px rgba(0,0,0,.35)}
+.mz-ad-c .c0{background:#f3e49d}.mz-ad-c .c1{background:#ebcbad}.mz-ad-c .c2{background:#d2ddbb}.mz-ad-c .c3{background:#c7d6e1}
+/* a nota colada no cromo é a legenda: uma tira pendurada embaixo dele */
+.mz-ad.col{width:150px;min-height:0;padding:20px 10px 8px}
+.mz-ad.col .mz-fita{display:none}.mz-ad.col .mz-ad-r{top:7px;left:10px}
+.mz-ad.col .mz-ad-t{min-height:22px;font-size:17px}
+.mz-ad.col .mz-ad-c{display:none}
+/* o capítulo: o título à mão, em laranja, em cima do cromo que o abre ("I · Dia"); o texto do capítulo embaixo do título */
+.mz-ad-cap{width:auto;min-width:150px;max-width:330px;min-height:0;padding:0;background:none;box-shadow:none;transform-origin:0 100%}
+.mz-ad-cap::after{display:none}
+.mz-cap-l{display:flex;align-items:baseline;gap:5px}
+.mz-ad-cap .mz-ad-r{position:static;flex:none;font:600 18px/1.1 var(--mao);letter-spacing:0;text-transform:none;color:var(--terra)}
+.mz-ad-cap .mz-ad-t{min-height:0;min-width:30px;font:600 18px/1.1 var(--mao);color:var(--terra);white-space:nowrap}
+.mz-ad-cap .mz-ad-s{min-height:0;max-width:300px;font:500 15px/1.15 var(--mao);color:#5a4d3a}
+.mz-ad-cap .mz-ad-s:empty{display:none}
+.mz-ad-cap:hover .mz-ad-s:empty,.mz-ad-cap:focus-within .mz-ad-s:empty{display:block;min-height:18px;min-width:150px;box-shadow:inset 0 -1px 0 rgba(0,0,0,.2)}
+.mz-ad-cap .mz-ad-x{position:static;font-size:14px}
+.mz-ad-cap.lev{box-shadow:none}
+.mz-ad-cap:focus-within{z-index:8}
+.mz.apagada .mz-ad-cap .mz-ad-r,.mz.apagada .mz-ad-cap .mz-ad-t{color:#f0a070}.mz.apagada .mz-ad-cap .mz-ad-s{color:#cfc6b4}
+.mz.apagada .mz-cr-o{color:#f0a070}
+
+/* laço de seleção no vidro vazio */
+.mz-laco{position:fixed;z-index:8;pointer-events:none;border:1px solid var(--sel);background:rgba(226,86,27,.08)}
+
+/* gaveta: a caixa de cromos de fora */
+.mz-gaveta{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;border-left:1px solid var(--rule);background:var(--paper);min-height:0}
+.mz-gt{display:flex;justify-content:space-between;align-items:baseline;padding:12px 14px 2px}
+.mz-gt b{font:600 10.5px/1 var(--fd);letter-spacing:.22em;text-transform:uppercase}.mz-gt span{font:10px var(--fm);color:var(--muted)}
+.mz-cx{overflow:auto;padding:8px 10px 14px;background:var(--paper2);box-shadow:inset 0 6px 8px -6px rgba(0,0,0,.25),inset 0 -6px 8px -6px rgba(0,0,0,.2);margin:8px;border-radius:3px}
+.mz-cxg{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px;align-content:start}
+.mz-cxr{display:flex;justify-content:space-between;align-items:baseline;margin:16px 2px 8px;padding-top:10px;border-top:1px solid var(--rule)}
+.mz-cxr b{font:600 9.5px/1 var(--fm);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}.mz-cxr i{font:10px var(--fm);font-style:normal;color:var(--muted)}
+.mz-cxg.rem .mz-k{opacity:.5;filter:grayscale(1)}
+.mz-k{position:relative;aspect-ratio:1;min-width:0;display:grid;place-items:center;padding:0;border:0;border-radius:6px;cursor:grab;touch-action:none;
+  background:linear-gradient(160deg,#fbfaf6,#ebe8e0);box-shadow:0 0 0 .5px rgba(0,0,0,.25),0 1px 1px rgba(0,0,0,.18),0 3px 8px -4px rgba(0,0,0,.35)}
+.mz-k.sel{box-shadow:0 0 0 2px var(--sel),0 3px 8px -4px rgba(0,0,0,.35)}
+.mz-k-j{position:relative;overflow:hidden;border-radius:1px;background:#000;box-shadow:inset 0 0 0 1px rgba(0,0,0,.5),0 0 0 1px #d9d5cb,0 0 0 1.5px rgba(0,0,0,.15)}
+.mz-k-t{position:absolute;top:6%;left:0;right:0;text-align:center;font:500 5px/1 var(--fd);letter-spacing:.3em;color:#8f887a;font-style:normal}
+.mz-k span{position:absolute;bottom:5%;left:0;right:0;text-align:center;font:500 7px/1 var(--fm);letter-spacing:.12em;color:#8f887a}
+.mz-voa{position:fixed;z-index:100;width:90px;transform:translate(-50%,-50%) rotate(-4deg);pointer-events:none;opacity:.92;box-shadow:0 18px 30px -10px rgba(0,0,0,.55)}
+.mz-voa.sobre{transform:translate(-50%,-50%) rotate(2deg) scale(1.25)}
+.mz.para-caixa .mz-cx{outline:2px dashed var(--sel);outline-offset:-2px}
+.mz-ins{border-top:1px solid var(--rule);padding-bottom:12px;min-height:0}
+.mz-ins:empty{display:none}
+.mz-row0{display:flex;flex-wrap:wrap;gap:4px;padding:6px 14px}
+.mz-bt{background:var(--paper);border:1px solid var(--rule);border-radius:3px;padding:4px 9px;font-size:11.5px;cursor:pointer;white-space:nowrap}
+.mz-bt:hover{border-color:var(--ink)}
+.mz .mz-bt.on{background:var(--ink);color:var(--paper);border-color:var(--ink);box-shadow:inset 0 -2px 0 var(--sel)}
+
+/* ficha do álbum, por cima do vidro */
+.mz-ficha{position:absolute;top:50px;right:24px;bottom:24px;width:min(360px,90%);z-index:25;overflow:auto;display:none;background:var(--paper);border:1px solid var(--rule);border-radius:6px;box-shadow:0 24px 50px -20px rgba(0,0,0,.5);padding:6px 0 12px;user-select:text}
+.mz-ficha.on{display:block}
+.mz-ficha .mz-gt{align-items:center}
+.mz-fl{display:grid;gap:3px;padding:5px 14px}.mz-fl>span{font:10px/1.2 var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.mz-fl input,.mz-fl textarea{font:13px/1.4 var(--fd);color:var(--ink);background:#fbf9f3;border:1px solid var(--rule);border-radius:3px;padding:5px 7px;width:100%;box-sizing:border-box;resize:vertical}
+.mz-fl input:focus,.mz-fl textarea:focus{outline:0;border-color:var(--sel);background:#fff}
+
+/* a lupa pousada no canto do vidro, e a foto inteira ao lado do cursor */
+.mz .lp-obj{position:absolute;left:26px;bottom:26px;z-index:6;width:78px;height:78px;padding:0;border:0;background:none;cursor:grab;filter:drop-shadow(0 10px 8px rgba(0,0,0,.45));transition:transform .22s ease,opacity .18s ease}
+.mz .lp-obj svg{display:block;width:100%;height:100%}
+.mz .lp-obj:hover{transform:translateY(-4px)}
+.mz .lp-obj.mao{opacity:0;pointer-events:none;transform:translate(46px,-60px) scale(1.15)}
+.mz-lupa{position:fixed;z-index:60;display:none;pointer-events:none;border-radius:3px;background:#e7e5df;box-shadow:0 0 0 8px #e7e5df,0 0 0 9px rgba(0,0,0,.4),0 24px 60px rgba(0,0,0,.75)}
+.mz-lupa.on{display:block}
+.mz-lupa .lz{position:absolute;inset:0;overflow:hidden;background:#000}
+.mz-lupa .lz{transition:transform .08s linear}
+.mz-lupa img{display:block;width:100%;height:100%;object-fit:cover}
+
+/* a barra do álbum fechado em etapas (Teenage Engineering): número laranja, tecla acesa na etapa em que se está */
+#barra .mz-ets{display:inline-flex;gap:4px}
+#barra button.mz-et{height:26px;padding:0 11px;border:0;border-radius:4px;background:#2a2723;color:#d8d2c4;font:500 10.5px/26px var(--mono);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:0 1px 0 rgba(0,0,0,.4)}
+#barra button.mz-et i{font-style:normal;color:#e8641b;margin-right:7px;letter-spacing:.02em}
+#barra button.mz-et:hover{background:#34302b}
+#barra button.mz-et.on{background:#f2ede1;color:#1c1813;box-shadow:inset 0 -2px 0 #e8641b,0 0 0 .5px rgba(0,0,0,.3)}
+#barra button.mz-et:active{transform:translateY(1px)}
+#barra button.mz-mais{height:26px;min-width:30px;padding:0 8px;font:600 14px/20px var(--mono);letter-spacing:.1em}
+/* página com várias fotos (pagina.js): a etiqueta no cromo e a prévia no inspetor */
+.mz-cr-pg{position:absolute;left:7px;bottom:3px;padding:2px 5px 1px;font:600 9px/1 var(--mono,monospace);letter-spacing:.04em;color:#fff;background:#a9441a;border-radius:2px}
+.mz-cr-pg.c1{background:#2f5d62}.mz-cr-pg.c2{background:#6b5a1e}.mz-cr-pg.c3{background:#5b3a63}
+.pg-pv{position:relative;margin:10px 12px 0;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.pg-pv i{position:absolute;display:flex;align-items:center;justify-content:center}
+.pg-pv img{max-width:100%;max-height:100%;display:block}
