@@ -4,7 +4,7 @@
 function lado() {
   const E = A.E, f = A.fonte, ano = anoCtx(), ca = $('#c-anos'), cm = $('#c-montes'), r1 = ca.scrollTop, r2 = cm.scrollTop;
   const nAno = {}; let nFora = 0; A.pastas.forEach(P => P.fora ? nFora += P.fotos.length : nAno[P.ano] = (nAno[P.ano] || 0) + P.fotos.length);
-  ca.innerHTML = `<a class="marca" data-ir="inicio/" title="Voltar ao início">${esc(CONF.nome)}<span>Arquivo</span></a>
+  ca.innerHTML = `<a class="marca" data-ir="inicio/" title="Voltar ao início">${MG_LOGO}${esc(CONF.nome)}<span>Arquivo</span></a>
     ${A.anos.map(a => `<a class="it an ${corAno(a)}${ano === a ? ' on' : ''}" data-ir="ano/${a}"><span>${a}</span><i>${nAno[a].toLocaleString('pt-BR')}</i></a>`).join('')}
     <a class="it an menor${f.tipo === 'tudo' ? ' on' : ''}" data-ir="tudo/"><span>Tudo</span></a>`;
   if (!ano) cm.innerHTML = `<h2 class="cm-t">Todo o arquivo</h2><p class="vz">Escolha um ano na coluna ao lado para ver os lotes dele.</p>`;

@@ -50,4 +50,4 @@ else
   echo "Pronto. Sem o Swift, abra pelo navegador:"
   echo "  .venv/bin/python app/serve.py   e depois http://localhost:8800"
 fi
-echo "Fotos novas na pasta: rode  .venv/bin/python importar.py"
+echo "Fotos novas: arraste uma pasta para a janela do app, ou ponha na pasta de fotos."

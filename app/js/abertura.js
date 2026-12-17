@@ -24,7 +24,7 @@ function abertura() {   // chamada no fim de tudo(): mostra a gaveta quando a ro
   const pasta = ([a, c], i) => `<a class="ab-f ${corAno(a)}${c.fechado ? ' fechado' : ''}" data-ir="ano/${esc(a)}" href="#ano/${esc(a)}" style="--i:${i};--x:${(i * 23) % 78}%" title="Abrir a mesa de ${esc(a)}">
       <span class="ab-aba"><span class="ab-num">${n(c.fotos)}</span><b>${esc(a)}</b><span class="ab-sub">${pl(c.montes, 'lote', 'lotes')}${c.albuns ? ' · ' + pl(c.albuns, 'álbum fechado', 'álbuns fechados') : ''}</span>${c.fechado ? '<span class="ab-car">Ano fechado</span>' : c.feitos ? `<span class="ab-and">${c.feitos} de ${c.montes} com carimbo</span>` : ''}</span></a>`;
   el.innerHTML = `<div class="ab">
-    <header class="ab-cab"><h1>Arquivo<br><span>${esc(CONF.nome)} · Fotografias</span></h1></header>
+    <header class="ab-cab"><h1>${MG_LOGO}Arquivo<br><span>${esc(CONF.nome)} · Fotografias</span></h1></header>
     <div class="ab-abas" style="--n:${C.length}">${C.map(pasta).join('')}</div>
     <section class="ab-face"><div class="ab-pe">${atalhos()}<span class="ab-big">${n(tf)}</span><span class="ab-bl">fotos<br>no arquivo</span><span class="ab-sp"></span>
       <span class="ab-bl r">${pl(tm, 'lote', 'lotes')} · ${pl(ta, 'álbum fechado', 'álbuns fechados')}<br>${ys.length ? ys[0] + ' a ' + ys[ys.length - 1] : ''}</span></div>

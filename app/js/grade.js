@@ -238,7 +238,7 @@ function alvoFinder(e) {
 const limpaF = () => $$('.alvo-f').forEach(x => x.classList.remove('alvo-f'));
 document.addEventListener('dragover', e => {
   if (!deFora(e)) return; e.preventDefault();                       // sem isto o navegador abriria a foto no lugar do app
-  const a = alvoFinder(e); limpaF(); e.dataTransfer.dropEffect = a ? 'copy' : 'none'; if (a) a.el.classList.add('alvo-f');
+  const a = alvoFinder(e); limpaF(); e.dataTransfer.dropEffect = 'copy'; if (a) a.el.classList.add('alvo-f');   // fora de um lote: pasta nova (chegada.js)
 });
 document.addEventListener('dragleave', e => { if (!e.relatedTarget) limpaF(); });
 async function arquivosDe(dt) {
@@ -253,7 +253,7 @@ async function arquivosDe(dt) {
 }
 document.addEventListener('drop', async e => {
   if (!deFora(e)) return; e.preventDefault(); limpaF();
-  const a = alvoFinder(e); if (!a) return aviso('Solte as fotos em cima de um lote.');
+  const a = alvoFinder(e); if (!a) return chegadaPastas(e.dataTransfer);
   const slug = pastaDoMonte(a.k); if (!slug) return aviso('Este lote não é uma pasta de fotos. Solte as fotos num lote que veio de uma pasta.');
   const lendo = arquivosDe(e.dataTransfer), nomeM = nomeDe(a.k), Fs = await lendo;      // a lista tem de ser pedida antes de qualquer espera
   if (!Fs.length) return aviso('Não achei fotos no que você soltou.');

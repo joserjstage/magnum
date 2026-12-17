@@ -86,9 +86,10 @@ def previa(path, dest, fid):
     return im.size[0], im.size[1], float(hsv[..., 1].mean()) < 12
 
 
-def importa(raiz, previa_dir):
+def importa(raiz, previa_dir, conta=None):
+    """conta(pasta, feitas, total): chamada a cada foto nova, para o app mostrar o andamento."""
     raiz = os.path.abspath(os.path.expanduser(raiz))
-    if not os.path.isdir(raiz): sys.exit('A pasta de fotos não existe: %s' % raiz)
+    if not os.path.isdir(raiz): raise SystemExit('A pasta de fotos não existe: %s' % raiz)
     os.makedirs(previa_dir, exist_ok=True)
     idx = le_json(os.path.join(previa_dir, 'data.js.json'), {})      # origem -> slug, para o slug não mudar entre rodadas
     usados = set(idx.values()); pastas = pastas_de(raiz)
@@ -103,8 +104,13 @@ def importa(raiz, previa_dir):
         ids = {}
         for p in faltam: ids[p] = '%04d.jpg' % n; n += 1
         if faltam: print('%s: %d fotos novas' % (os.path.relpath(d, raiz), len(faltam)), flush=True)
+        nome_p, feitas = os.path.basename(d), [0]
+        def uma(p):
+            r = previa(p, dest, ids[p]); feitas[0] += 1
+            if conta: conta(nome_p, feitas[0], len(faltam))
+            return r
         with ThreadPoolExecutor(max(2, min(8, (os.cpu_count() or 4)))) as ex:
-            res = dict(zip(faltam, ex.map(lambda p: previa(p, dest, ids[p]), faltam)))
+            res = dict(zip(faltam, ex.map(uma, faltam)))
         for p, r in res.items():
             if not r: continue
             w, h, bw = r
@@ -125,6 +131,7 @@ def importa(raiz, previa_dir):
     if raiz not in (cf.get('fontes') or []): cf['fontes'] = (cf.get('fontes') or []) + [raiz]; grava_json(os.path.join(previa_dir, '_config.json'), cf)
     grava_json(os.path.join(previa_dir, 'data.js'), {'gerado': time.strftime('%Y-%m-%dT%H:%M'), 'pools': pools, 'units': units, 'temas': {}, 'montinhos': {}, 'juncoes': {}}, js=True)
     print('Pronto: %d fotos em %d pastas (%d novas). Prévias em %s' % (total, len(pools), novas, previa_dir), flush=True)
+    return novas
 
 
 if __name__ == '__main__':

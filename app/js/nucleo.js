@@ -1,3 +1,4 @@
+const MG_LOGO = '<svg class="mg-logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#d71920"/><path fill="#fff" d="M27 70V31h9.5L50 52.5 63.5 31H73v39h-8.5V46L52.6 64.5h-5.2L35.5 46v24z"/></svg>';   // a marca: o M no círculo vermelho (logo.svg)
 const CONF = Object.assign({ nome: 'Magnum', autor: '', pre: 'Magnum' }, globalThis.CONF || {});
 /* Magnum · núcleo: catálogo, estado, desfazer, gravação.
    Regra do app: nada some. Toda foto do arquivo está sempre à vista; marcar é só uma etiqueta; tudo se desfaz. */

@@ -1,3 +1,5 @@
+<img src="app/logo.svg" width="64" alt="">
+
 # Magnum
 
 Um arquivo de fotografia para o Mac. Você aponta a pasta das suas fotos, escolhe, junta em álbuns, põe em ordem e revela cada álbum como um livro em PDF, com a prova de contato no fim.
@@ -6,7 +8,9 @@ Tudo roda no seu computador. As fotos não sobem para lugar nenhum, e os origina
 
 ## O caminho de uma foto
 
-1. **Lotes.** Cada pasta de fotos vira um lote, separado por ano.
+O passo a passo está no [MANUAL.md](MANUAL.md). No app, cada passo grande mostra uma instrução curta, uma vez só.
+
+1. **Lotes.** Cada pasta de fotos vira um lote, separado por ano. Para trazer fotos novas, arraste uma pasta do Finder para a janela.
 2. **Triagem.** Uma foto por vez: fica, sai ou fica para depois.
 3. **Álbum.** As escolhidas viram um álbum. Arraste para ordenar, crie capítulos, monte páginas com várias fotos (de 2 a 9).
 4. **Ajustes.** Cor ou preto e branco, luz, contraste, horizonte e corte. O original fica intacto.
@@ -32,11 +36,7 @@ O instalador:
 
 As respostas ficam em `config.json`. Para mudar, edite esse arquivo ou apague e rode `./instalar.sh` de novo.
 
-Fotos novas na pasta:
-
-```bash
-.venv/bin/python importar.py
-```
+Fotos novas entram sozinhas: o app importa o que mudou na pasta de fotos toda vez que abre.
 
 Sem a janela própria, o app abre no navegador: `.venv/bin/python app/serve.py` e depois `http://localhost:8800`.
 

@@ -1,0 +1,13 @@
+/* Magnum · a instrução de cada passo: uma etiqueta de papel, presa no canto de baixo, à direita. E a marca: o M no círculo vermelho. */
+#dica{position:fixed;right:20px;bottom:20px;z-index:900;width:min(340px,calc(100vw - 40px));
+  padding:14px 16px 12px;background:var(--mold);color:var(--tinta);border:1px solid var(--tinta);border-radius:4px;
+  box-shadow:0 1px 0 rgba(0,0,0,.08),0 12px 30px -10px rgba(0,0,0,.35);animation:dc-in .25s ease-out}
+#dica .dc-n{margin:0 0 7px;font:600 10px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--lar2)}
+#dica .dc-t{margin:0;font:13.5px/1.45 var(--sans)}
+#dica .dc-ok{display:block;margin:12px 0 0 auto;padding:6px 14px;border:0;border-radius:3px;background:var(--tinta);color:var(--papel);
+  font:600 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+#dica .dc-ok:hover{background:#000}
+@keyframes dc-in{from{opacity:0;transform:translateY(8px)}}
+
+.mg-logo{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.18em;margin-right:.3em}
+.marca .mg-logo{width:22px;height:22px;display:block;margin:0 0 8px}

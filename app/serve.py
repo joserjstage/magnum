@@ -41,6 +41,7 @@ def le_json(p, pad=None):
 
 
 def data_js():
+    if not os.path.isfile(os.path.join(PREVIA, 'data.js')): return {'pools': {}, 'units': [], 'temas': {}, 'montinhos': {}, 'juncoes': {}}   # antes da primeira importação
     with open(os.path.join(PREVIA, 'data.js'), encoding='utf-8') as f: s = f.read()
     i = s.index('{'); j = s.rindex('}')
     return json.loads(s[i:j + 1])
@@ -51,7 +52,7 @@ _cat = {'m': 0, 'b': b''}
 
 def catalogo():
     """O arquivo inteiro, compacto: pastas do dono com as fotos, e o que o editor sugeriu (só como sugestão)."""
-    p = os.path.join(PREVIA, 'data.js'); m = (os.path.getmtime(p), os.path.getmtime(PREVIA), os.path.getmtime(IMP_JSON) if os.path.exists(IMP_JSON) else 0)
+    p = os.path.join(PREVIA, 'data.js'); m = (os.path.getmtime(p) if os.path.exists(p) else 0, os.path.getmtime(PREVIA) if os.path.isdir(PREVIA) else 0, os.path.getmtime(IMP_JSON) if os.path.exists(IMP_JSON) else 0)
     if _cat['m'] == m: return _cat['b']
     D = data_js(); velho = le_json(os.path.join(PREVIA, '_estado.json'), {}) or {}
     fora = velho.get('fora') or {}
@@ -307,7 +308,9 @@ class H(BaseHTTPRequestHandler):
         try:
             if not seg: return self.pagina()
             if seg[0] in ('js', 'css') and len(seg) == 2: return self.arquivo(dentro(AQUI, seg[0], seg[1]))
+            if seg == ['logo.svg']: return self.arquivo(os.path.join(AQUI, 'logo.svg'), 'max-age=3600')
             if seg[0] == 'catalogo': return self.manda(catalogo())
+            if seg == ['importar']: import chegada; return chegada.get(self)          # o andamento da importação (chegada.py)
             if seg[0] == 'estado': return self.manda(json.dumps(le_estado(), ensure_ascii=False, separators=(',', ':')).encode('utf-8'))
             if seg[0] == 'fila': import revela; return revela.get(self, seg)          # a fila do laboratório (revela.py)
             if seg[0] == 'editor': import editor; return editor.get(self, seg)        # as propostas do editor (editor.py)
@@ -331,6 +334,7 @@ class H(BaseHTTPRequestHandler):
             try: cod, r = importa_foto(seg[1], nome, dados)
             except Exception as e: cod, r = 500, {'erro': str(e)}
             return self.manda(json.dumps(r, ensure_ascii=False).encode('utf-8'), cod=cod)
+        if seg and seg[0] in ('importar', 'pasta'): import chegada; return chegada.post(self, seg, n)   # importar de novo e a pasta arrastada (chegada.py)
         if seg and seg[0] in ('revelar', 'fila'): import revela; return revela.post(self, seg, n)   # o envelope do laboratório (revela.py)
         if seg and seg[0] == 'estante': import estante; return estante.post(self, seg, n)   # a estante dos revelados (estante.py)
         if n > 40_000_000: return self.manda(b'{}', cod=413)
@@ -362,6 +366,8 @@ def aquece():   # prepara as miniaturas em segundo plano, da pasta mais nova par
 if __name__ == '__main__':
     if '--importar' in sys.argv:
         E = importa(); print(json.dumps({k: (len(v) if hasattr(v, '__len__') else v) for k, v in E.items()}, ensure_ascii=False)); sys.exit(0)
+    os.makedirs(PREVIA, exist_ok=True)
+    if conf.C.get('fotos'): import chegada; chegada.importa(PREVIA)        # ao abrir: o que entrou na pasta de fotos desde a última vez
     threading.Thread(target=aquece, daemon=True).start()
     print('%s em http://localhost:%d  (prévias: %s)' % (conf.NOME, PORTA, PREVIA), flush=True)
     ThreadingHTTPServer(('127.0.0.1', PORTA), H).serve_forever()
