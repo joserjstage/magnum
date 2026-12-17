@@ -46,10 +46,30 @@ def slug_de(rel, usados):
     usados.add(s); return s
 
 
-def pastas_de(raiz):
+def pastas_de(raiz, previa_dir):
     """as pastas que têm fotos, com as fotos de cada uma; pastas e arquivos ocultos ficam de fora."""
+    # Compare por identidade no disco (aliases por symlink e maiúsculas no Mac).
+    # Ignore só as saídas, pois há instalações com originais dentro de <dados>.
+    dados = os.path.dirname(os.path.dirname(os.path.abspath(previa_dir)))
+    saidas = (previa_dir, os.path.join(dados, 'LABORATORIO'))
+    def identidade(path):
+        st = os.stat(path)
+        return st.st_dev, st.st_ino
+
+    excluidas = {identidade(p) for p in saidas if os.path.isdir(p)}
+    atual = os.path.realpath(raiz)
+    while True:
+        if identidade(atual) in excluidas:
+            raise SystemExit('Escolha uma pasta de fotos fora das prévias e do LABORATORIO.')
+        pai = os.path.dirname(atual)
+        if pai == atual: break
+        atual = pai
+
     out = []
     for d, subs, arqs in os.walk(raiz):
+        if identidade(d) in excluidas:
+            subs.clear()
+            continue
         subs[:] = sorted(x for x in subs if not x.startswith('.'))
         fs = sorted(a for a in arqs if not a.startswith('.') and os.path.splitext(a)[1].lower() in EXT)
         if fs: out.append((d, fs))
@@ -92,7 +112,7 @@ def importa(raiz, previa_dir, conta=None):
     if not os.path.isdir(raiz): raise SystemExit('A pasta de fotos não existe: %s' % raiz)
     os.makedirs(previa_dir, exist_ok=True)
     idx = le_json(os.path.join(previa_dir, 'data.js.json'), {})      # origem -> slug, para o slug não mudar entre rodadas
-    usados = set(idx.values()); pastas = pastas_de(raiz)
+    usados = set(idx.values()); pastas = pastas_de(raiz, previa_dir)
     print('%d pastas com fotos em %s' % (len(pastas), raiz), flush=True)
     pools, units, total, novas = {}, [], 0, 0
     for d, fs in pastas:

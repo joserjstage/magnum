@@ -17,28 +17,41 @@ O passo a passo está no [MANUAL.md](MANUAL.md). No app, cada passo grande mostr
 5. **Laboratório.** Revelar gera o livro em PDF. Ampliar gera as fotos em alta, prontas para imprimir.
 6. **Estante.** Os álbuns revelados, um livro por lombada.
 
-## Instalar
+## Instalar no Mac
 
-Precisa de um Mac com Python 3.10 ou mais novo.
-Para a janela própria do app, precisa também das ferramentas de linha de comando da Apple (`xcode-select --install`).
+Use Python 3.10 ou mais recente e internet durante a instalação. Confira a versão no Terminal com `python3 --version`. Se necessário, [instale o Python](https://www.python.org/downloads/macos/).
+
+Para a janela própria, use macOS 13 ou superior e instale as ferramentas da Apple com `xcode-select --install`. Aguarde a conclusão antes de continuar. Para gerar o livro completo com prova de contato, instale Google Chrome, Chromium, Chrome Canary ou Microsoft Edge em Aplicativos. Sem um navegador compatível, o Magnum gera um PDF simples.
+
+### Se você baixou o ZIP
+
+1. Descompacte o ZIP e mova a pasta para um lugar permanente, como Documentos.
+2. Abra o Terminal, digite `cd ` com um espaço no fim, arraste a pasta descompactada para o Terminal e pressione Enter.
+3. Execute `zsh instalar.sh`.
+
+### Se você usa Git
 
 ```bash
-git clone <endereço deste repositório> magnum
+git clone https://github.com/joserjstage/magnum.git magnum
 cd magnum
-./instalar.sh
+zsh instalar.sh
 ```
 
-O instalador:
-- cria um ambiente Python só do projeto (`.venv`) e instala as bibliotecas;
-- pergunta o nome do arquivo, o seu nome (vai na capa dos livros), a pasta das fotos e onde guardar o trabalho;
-- faz as prévias de todas as fotos (pode levar um tempo na primeira vez);
-- monta o `Magnum.app` em `nativo/saida/`. Arraste para Aplicativos ou para o Dock.
+### Primeira abertura
 
-As respostas ficam em `config.json`. Para mudar, edite esse arquivo ou apague e rode `./instalar.sh` de novo.
+Informe o nome do arquivo, o autor, a pasta dos originais e a pasta de dados. Pressione Enter para aceitar cada sugestão. Prefira uma pasta com as fotos que quer organizar. A primeira importação percorre todas as subpastas e pode demorar.
 
-Fotos novas entram sozinhas: o app importa o que mudou na pasta de fotos toda vez que abre.
+O instalador cria o ambiente Python em `.venv` e salva as escolhas em `config.json`. Por padrão, os dados ficam em `~/Library/Application Support/Magnum`. Para abrir essa pasta no Finder, pressione ⌘⇧G e cole o caminho.
 
-Sem a janela própria, o app abre no navegador: `.venv/bin/python app/serve.py` e depois `http://localhost:8800`.
+Se a compilação terminar com sucesso, arraste `nativo/saida/Magnum.app` para Aplicativos ou para o Dock. **Mantenha a pasta do projeto no lugar.** A janela usa o código e o Python dessa pasta. Se mover a pasta, recrie o ambiente virtual no novo local, rode o instalador novamente e substitua o app em Aplicativos.
+
+Para usar pelo navegador, execute `.venv/bin/python app/serve.py` na pasta do projeto, mantenha o Terminal aberto e acesse [localhost:8800](http://localhost:8800). Use Ctrl+C para encerrar.
+
+### Se você já usa o Magnum
+
+Feche o aplicativo e faça uma cópia de segurança de `config.json` e da pasta de dados. Atualize o código na mesma pasta e execute `zsh instalar.sh`. O instalador mantém a configuração existente. Se copiou o aplicativo para Aplicativos, substitua-o pela nova compilação.
+
+Mesmo se os dados estiverem dentro da pasta de fotos, a importação ignora `<dados>/sistema/previa` e `<dados>/LABORATORIO`. O índice é reconstruído sem os lotes gerados por engano. Os arquivos antigos permanecem no disco. Confira álbuns que usavam fotos desses lotes antes de qualquer limpeza. Não apague a pasta de prévias, pois ela também contém o estado dos álbuns.
 
 ## Formatos
 

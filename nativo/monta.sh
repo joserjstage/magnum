@@ -4,13 +4,19 @@
 set -e
 cd "$(dirname "$0")"
 RAIZ="$(cd .. && pwd)"
-A="saida/Magnum.app"
-rm -rf saida && mkdir -p "$A/Contents/MacOS" "$A/Contents/Resources"
+mkdir -p saida
+TMP=$(mktemp -d "saida/.build.XXXXXXXX")
+trap 'rm -rf "$TMP"' EXIT
+A="$TMP/Magnum.app"
+mkdir -p "$A/Contents/MacOS" "$A/Contents/Resources"
 B="$A/Contents/MacOS/magnum"
 swiftc -O -target arm64-apple-macos13.0 -o "$B.arm64" main.swift -framework Cocoa -framework WebKit
 if swiftc -O -target x86_64-apple-macos13.0 -o "$B.x86_64" main.swift -framework Cocoa -framework WebKit 2>/dev/null; then
-  lipo -create -output "$B" "$B.arm64" "$B.x86_64" && rm "$B.arm64" "$B.x86_64"     # Mac com Apple Silicon e com Intel
+  lipo -create -output "$B" "$B.arm64" "$B.x86_64"
+  rm "$B.arm64" "$B.x86_64"     # Mac com Apple Silicon e com Intel
 else
+  [[ "$(uname -m)" == arm64 ]] || { echo "Falha ao compilar para Intel." >&2; exit 1; }
+  rm -f "$B.x86_64"
   mv "$B.arm64" "$B"
 fi
 printf '%s\n' "$RAIZ" > "$A/Contents/Resources/raiz.txt"
@@ -33,4 +39,15 @@ cat > "$A/Contents/Info.plist" <<P
 </dict></plist>
 P
 codesign --force -s - "$A"
-echo "$A"
+codesign --verify "$A"
+DEST="saida/Magnum.app"
+if [[ -e "$DEST" ]]; then
+  mv "$DEST" "$TMP/anterior.app"
+fi
+if ! mv "$A" "$DEST"; then
+  if [[ -e "$TMP/anterior.app" ]]; then
+    mv "$TMP/anterior.app" "$DEST" || { trap - EXIT; echo "Cópia anterior em $TMP/anterior.app" >&2; }
+  fi
+  exit 1
+fi
+echo "$DEST"
