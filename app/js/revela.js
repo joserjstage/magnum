@@ -1,7 +1,7 @@
-/* J.R.J · Arquivo (v3) · o laboratório: o envelope do álbum fechado.
+/* Magnum · o laboratório: o envelope do álbum fechado.
    Revelar = PDF do álbum, PDF leve e folha de contato. Ampliar = as fotos em alta, refeitas do original.
    O servidor (revela.py) monta o pedido a partir do estado gravado; aqui é só o envelope, o plano e a fila.
-   Nada começa sem o José confirmar. Ganchos fora daqui: o botão "Revelar" em barra() e o case 'lab' em comando(). */
+   Nada começa sem o dono confirmar. Ganchos fora daqui: o botão "Revelar" em barra() e o case 'lab' em comando(). */
 'use strict';
 const TIPOS_RV = ['revelar', 'ampliar'];
 const RV = { aberto: false, album: null, plano: null, erro: '', entregue: false, mandando: false, marc: { revelar: true, ampliar: false }, fila: [], lab: '', t: null, vez: 0, vivos: new Set() };

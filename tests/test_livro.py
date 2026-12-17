@@ -65,7 +65,7 @@ confere('ordem do livro: capa, abertura, foto, vegetal, fotos, vegetal, fotos, f
 confere('capa do app antigo, com o título escapado', '<p class="eb">Fotografias</p>' in pg[0] and '<h1>Ilhas &amp; &lt;mar&gt;</h1>' in pg[0] and '<p class="by">Autora de Teste</p>' in pg[0] and '<p class="d">2020</p>' in pg[0])
 confere('folha vegetal: numeral romano, nome, nota do capítulo e a primeira foto por trás', '<h2>I · Travessia</h2>' in pg[3] and 'file:///x/2.jpg' in pg[3] and '<h2>II · Mata</h2>' in pg[6] and '<p class="vn">Nota da mata</p>' in pg[6] and 'class="veu"' in pg[3])
 confere('legenda só na foto que tem, número da sequência em todas', '<p class="lg">Legenda da dois</p>' in pg[4] and 'class="lg"' not in pg[5] and '<span class="n">3</span>' in pg[5])
-confere('créditos: lugar, equipamento e as linhas do José', pg[-1].count('<p>') == 4 and 'Equipamento: Ricoh' in pg[-1])
+confere('créditos: lugar, equipamento e as linhas do dono', pg[-1].count('<p>') == 4 and 'Equipamento: Ricoh' in pg[-1])
 j0 = revela.monta(serve, 'a0'); p0 = livro.paginas(j0, {p(5): ('x', 1.5)}, 297, 210)
 confere('álbum sem texto: só a capa e as fotos', len(p0) == 2 and 'cover' in p0[0] and 'frame' in p0[1])
 confere('foto que não saiu fica sem página, sem derrubar o livro', len(livro.paginas(job, {k: v for k, v in img.items() if k != p(1)}, 297, 210)) == len(pg) - 1)

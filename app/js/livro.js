@@ -1,4 +1,4 @@
-/* J.R.J · Arquivo (v3) · o livro: a fonte do álbum revelado (livro.py imprime o livro do app antigo).
+/* Magnum · o livro: a fonte do álbum revelado (livro.py imprime o livro do app antigo).
    Fica em B.txt.fonte; sem escolha vale Cormorant Garamond. Gancho fora daqui: lvFicha(t) no fim de mzFicha() em mesa.js. */
 'use strict';
 const LV_FONTES = [['cormorant', 'Cormorant Garamond'], ['garamond', 'EB Garamond'], ['baskerville', 'Libre Baskerville'], ['newsreader', 'Newsreader'], ['lato', 'Lato']];

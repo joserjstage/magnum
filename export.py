@@ -1,9 +1,9 @@
 """Exportação final em alta. Refaz cada foto do álbum a partir do ORIGINAL, em resolução cheia,
 com a mesma edição do app: minha cor / meu P&B (com rosto protegido), giro, horizonte, corte e knobs.
-Nome: J.R.J_ANO_NNN_ASSUNTO_PPP.jpg (PPP = posição no álbum). Grava em J.R.J_FOTO/LABORATORIO/<nome do álbum>/.
+Nome: <NOME>_ANO_NNN_ASSUNTO_PPP.jpg (PPP = posição no álbum). Grava em <dados>/LABORATORIO/<nome do álbum>/.
 Nunca altera o original. Copia o EXIF do original (com orientação zerada, porque a foto já sai girada).
 
-Manifesto (vem do app): {"albuns": [{"nome": "J.R.J_2017_004_ASIA_INLE_A_AGUA", "slug": "ASIA",
+Manifesto (vem do app): {"albuns": [{"nome": "Magnum_2017_004_ASIA", "slug": "ASIA",
   "fotos": [{"web": "...", "slug": "pasta de origem, só nos atalhos", "pos": 1, "v": "cor|pb|orig", "aj": {rot, ang, crop, fx}}]}]}
 """
 import os, re, sys, json, math
@@ -118,7 +118,7 @@ def uma(root, slug, f, destino, nome):
     p = hires.album(root, slug).get(os.path.basename(f['web']))
     if not p or not p.get('orig') or not os.path.exists(p['orig']):
         return f"faltou o original: nº {f.get('n', '?')}"
-    arq = f.get('arq')                            # ampliação de uma foto só: o arquivo leva o nome que o José deu
+    arq = f.get('arq')                            # ampliação de uma foto só: o arquivo leva o nome que o dono deu
     if arq and not re.fullmatch(r'[\w.+-]{1,120}', arq): return 'nome de arquivo inválido'
     out = os.path.join(destino, f"{arq}.jpg" if arq else f"{nome}_{int(f['pos']):03d}.jpg")
     src = _orig_full(p); rgb = np.asarray(src.convert('RGB'))

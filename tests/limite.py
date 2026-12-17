@@ -1,4 +1,4 @@
-"""Nenhum volume passa de TETO fotos. Volume maior é repartido nas fronteiras dos capítulos, na ordem do José;
+"""Nenhum volume passa de TETO fotos. Volume maior é repartido nas fronteiras dos capítulos, na ordem do dono;
 capítulo maior que o teto é repartido em partes iguais. Nenhuma foto sai, nenhuma entra.
 Uso: python limite.py <previa> [slug ...]   (sem slug: todos os álbuns de work/cur)"""
 import json, os, sys, re, time, glob, math
@@ -47,10 +47,10 @@ def limita(previa, slugs=None, teto=TETO):
         if not os.path.exists(fa): continue
         try: c = json.load(open(f))
         except Exception: continue
-        if c.get('sem_teto'): continue   # o José pediu este álbum inteiro num volume só
+        if c.get('sem_teto'): continue   # o dono pediu este álbum inteiro num volume só
         vols = c.get('volumes') or []
         ids = [p['id'] for p in json.load(open(fa))['photos']]
-        def ordem(i, v):   # álbum de um volume só: a ordem do José fica na chave do slug, sem ~1
+        def ordem(i, v):   # álbum de um volume só: a ordem do dono fica na chave do slug, sem ~1
             u = (U.get(f'{s}~{i}') if len(vols) > 1 else U.get(s)) or {}
             return u, (u.get('order') or [ids[n - 1] for n in v.get('fotos') or [] if 0 < n <= len(ids)])
         if all(len(ordem(i, v)[1]) <= teto for i, v in enumerate(vols, 1)): continue

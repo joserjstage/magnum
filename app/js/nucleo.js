@@ -55,7 +55,7 @@ const url = (f, mini) => { const a = A.E.aj[f.p], v = a && a.v ? a.v : edVer(f);
 const urlV = (f, v) => `/img/${encodeURIComponent(f.s)}/${v}/${encodeURIComponent(f.id)}`;
 
 /* ---------- mudar o estado, com desfazer ---------- */
-function feito(k) { const u = A.E.ui; return !!(u && u.feitos && u.feitos[k]); }   // lote que o José deu por terminado: sai da mesa, fica no fim da lista
+function feito(k) { const u = A.E.ui; return !!(u && u.feitos && u.feitos[k]); }   // lote que o dono deu por terminado: sai da mesa, fica no fim da lista
 function faz(rotulo, partes, fn, quieto) {
   const antes = {}, onde = { ...A.fonte }; partes.forEach(k => antes[k] = structuredClone(A.E[k]));
   const r = fn();
@@ -115,7 +115,7 @@ function titulo() {
   if (f.tipo === 'album') { const B = E.albuns[f.id] || {}; return [B.nome || 'Lote', (B.alb ? 'álbum' : 'lote') + (B.ano ? ' · ' + B.ano : '')]; }
   return ['', ''];
 }
-/* ---------- lotes: a pasta é o ponto de partida; o que o José junta, divide ou cria fica em E.albuns ---------- */
+/* ---------- lotes: a pasta é o ponto de partida; o que o dono junta, divide ou cria fica em E.albuns ---------- */
 const chave = k => { const i = k.indexOf(':'); return { tipo: k.slice(0, i), id: k.slice(i + 1) }; };
 const fechado = () => A.fonte.tipo === 'album' && !!(A.E.albuns[A.fonte.id] || {}).alb;
 function montesDe(ano) {   // ano, 'fora' ou '*'
@@ -139,7 +139,7 @@ function monteAtual() {
   if (f.tipo === 'album') { const B = A.E.albuns[f.id]; return B ? { k: 'album:' + f.id, tipo: 'album', id: f.id, nome: B.nome, ano: B.ano, B } : null; }
   return null;
 }
-function explicita(slug) {   // só dentro de faz(): a pasta passa a ser um lote do José, com as fotos que ainda estavam nela
+function explicita(slug) {   // só dentro de faz(): a pasta passa a ser um lote do dono, com as fotos que ainda estavam nela
   const P = A.pastas.find(x => x.s === slug), id = novoId('a');
   A.E.albuns[id] = { nome: P.t, ano: P.fora ? 'fora' : P.ano, itens: P.fotos.filter(x => !A.albumDe.has(x.p)).map(x => x.p), criado: hoje(), de: slug };
   return id;
@@ -180,7 +180,7 @@ function monta() {   // devolve grupos [{cab, fotos}] e a lista corrida
     if (r.length) G2.push({ cab: { t: 'Removidas', sub: 'nem folha de contato', est: '2' }, fotos: r });
     A.cont = contaG(G2); A.grupos = G2; A.lista = G2.flatMap(x => x.fotos);
   };
-  if (f.tipo === 'pasta') {   // a pasta virou lote do José (renomeou, juntou): sigo para ele
+  if (f.tipo === 'pasta') {   // a pasta virou lote do dono (renomeou, juntou): sigo para ele
     const P = A.pastas.find(x => x.s === f.id);
     if (P && P.fotos.length && P.fotos.every(x => A.albumDe.has(x.p))) { const e = Object.entries(E.albuns).find(([, B]) => B.de === f.id); if (e) { A.fonte = { tipo: 'album', id: e[0] }; return monta(); } }
   }
@@ -194,7 +194,7 @@ function monta() {   // devolve grupos [{cab, fotos}] e a lista corrida
     G = agrupa(Lp);
   } else if (f.tipo === 'album') {
     const B = E.albuns[f.id];
-    if (B && B.alb) {   // álbum: tudo o que está nele aparece. A sequência (ordem do José, capítulos) e, no fim, as descartadas
+    if (B && B.alb) {   // álbum: tudo o que está nele aparece. A sequência (ordem do dono, capítulos) e, no fim, as descartadas
       let at = { cab: null, fotos: [] }; G = [at]; const desc = [], rem = [];
       B.itens.forEach((x, i) => { if (typeof x === 'string') { const o = A.F.get(x); if (!o) return; const v = E.flag[x]; v === 0 ? desc.push(o) : v === 2 ? rem.push(o) : at.fotos.push(o); } else { at = { cab: { t: x.cap, sub: '', cap: i }, fotos: [] }; G.push(at); } });
       if (!G[0].fotos.length && G.length > 1) G.shift();

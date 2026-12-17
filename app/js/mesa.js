@@ -1,4 +1,4 @@
-/* J.R.J · Arquivo (v3) · mesa: a mesa de luz do álbum fechado, trazida do app antigo (app/mesa.js).
+/* Magnum · mesa: a mesa de luz do álbum fechado, trazida do app antigo (app/mesa.js).
    O que está sobre o vidro é o álbum; a caixa à direita guarda as descartadas (folha de contato) e, à parte, as removidas.
    Cromos que se arrastam e giram, adesivos de começo e fim, notas soltas, capítulos. A ordem só muda quando se pede.
    Guardado no álbum: B.mesa = { p: {pid: [x, y, giro]}, n: [{k:'ini'|'fim'|'nota', x, y, r, t, c, p}] }
@@ -268,7 +268,7 @@ function mzFer(f) {
   else if (f === 'mord') { if (typeof ordemAlterna === 'function') ordemAlterna(); }
   else if (f === 'ia') mzHorizonte();
 }
-function mzHorizonte() {   // o giro que o editor propôs (foto.ea) passa a ser o do José, nos cromos selecionados; sem seleção, em todos
+function mzHorizonte() {   // o giro que o editor propôs (foto.ea) passa a ser o do dono, nos cromos selecionados; sem seleção, em todos
   const B = mzB(), seq = mzSeq(B), sel = seq.filter(p => A.sel.has(p)), ids = (sel.length ? sel : seq).filter(p => { const f = A.F.get(p), a = A.E.aj[p]; return +f.ea && !(a && a.ang != null && +a.ang === +f.ea); });
   if (!ids.length) return aviso('Horizonte: nada a acertar');
   faz(ids.length > 1 ? `Horizonte de ${ids.length} fotos` : 'Horizonte', ['aj'], () => { ids.forEach(p => { A.E.aj[p] = { ...(A.E.aj[p] || {}), ang: +A.F.get(p).ea }; }); }, true);
@@ -510,8 +510,8 @@ function mzMais(el) {
     return r;
   }; }
 
-/* J.R.J · Arquivo (v3) · página com várias fotos: par, tríptico, quadro 2×2, 3×2, 3×3 e mosaico (a primeira maior). De 2 a 9 fotos.
-   Trazida do app antigo (pags() e grade() em app/app.js), onde só o editor propunha; aqui o José monta na mesa: seleciona os cromos e aperta M.
+/* Magnum · página com várias fotos: par, tríptico, quadro 2×2, 3×2, 3×3 e mosaico (a primeira maior). De 2 a 9 fotos.
+   Trazida do app antigo (pags() e grade() em app/app.js), onde só o editor propunha; aqui o dono monta na mesa: seleciona os cromos e aperta M.
    Mora no álbum: B.pag = [{forma:'grade'|'mosaico', fotos:[pid…]}]. Só vale enquanto as fotos seguem juntas na ordem; separou, volta uma por página.
    A mesma conta das casas está em livro.py (pag_casas). Ganchos acima: MZ.PG em mzPinta, a etiqueta em mzCromo, o botão e a prévia em mzInsp, a tecla M. */
 const PAG_MAX = 9, PAG_FM = { a4p: [297, 210], sq: [210, 210], a4r: [210, 297] };

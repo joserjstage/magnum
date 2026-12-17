@@ -1,9 +1,9 @@
-"""J.R.J · Arquivo (v3) · painel: o que o painel de ajuste (js/dials.js) traz do app antigo, só de leitura.
+"""Magnum · painel: o que o painel de ajuste (js/dials.js) traz do app antigo, só de leitura.
 
 No app antigo o enquadramento de cada foto vinha de três lugares, nesta ordem (AJ em app/app.js):
-o ajuste do José (_estado.json, aj), o acerto que o editor fez a pedido (_estado.json, prop) e a curadoria (aj em data.js).
+o ajuste do dono (_estado.json, aj), o acerto que o editor fez a pedido (_estado.json, prop) e a curadoria (aj em data.js).
 O giro fino (ang) já chega ao v3 como `ea` no catálogo. Aqui entram o giro de 90 (rot) e o corte (crop), como padrão calculado:
-nada disso é gravado no estado do v3, e o que o José guardar no v3 (aj.rot, aj.crop) vence.
+nada disso é gravado no estado do v3, e o que o dono guardar no v3 (aj.rot, aj.crop) vence.
 Também a nota do editor sobre a foto (why), que o cabeçalho do painel mostra.
 
 Ligado por uma linha em serve.py (catalogo) e duas em revela.py (catalogo e monta).
@@ -49,8 +49,8 @@ def extra(velho, s, F):
 
 
 def quadro(aj, a, c):
-    """o pedido do laboratório: giro de 90 e corte do José (a, de _arquivo.json); sem eles, os propostos (c['g'], do catálogo).
-    A mesma regra de dlGeoDe() em dials.js: zero ou corte neutro do José valem como escolha dele."""
+    """o pedido do laboratório: giro de 90 e corte do dono (a, de _arquivo.json); sem eles, os propostos (c['g'], do catálogo).
+    A mesma regra de dlGeoDe() em dials.js: zero ou corte neutro do dono valem como escolha dele."""
     g = (c or {}).get('g') or {}
     r = giro90(a.get('rot') if a.get('rot') is not None else g.get('rot'))
     k = corte(a.get('crop') if isinstance(a.get('crop'), dict) else g.get('crop'))

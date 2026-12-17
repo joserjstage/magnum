@@ -1,0 +1,7 @@
+pillow>=10
+numpy>=1.26
+opencv-python-headless>=4.8
+pypdfium2>=4.30
+# RAW (DNG, CR2, NEF, ARW...) e HEIC do iPhone
+rawpy>=0.21
+pillow-heif>=0.16

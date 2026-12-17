@@ -24,7 +24,7 @@ with tempfile.TemporaryDirectory() as T:
     confere('foto sem giro proposto ganha o da rodada de horizonte, com o mesmo sinal', b['1.jpg'] == -5.5, b)
     confere('giro que já existia no catálogo não é trocado', b['2.jpg'] == 1.5, b)
     confere('valor que não é número é ignorado', b['3.jpg'] == 0, b)
-    confere('foto que o José ajustou no app antigo fica sem proposta', b['4.jpg'] == 0, b)
+    confere('foto que o dono ajustou no app antigo fica sem proposta', b['4.jpg'] == 0, b)
     confere('nada foi escrito no estado', json.load(open(os.path.join(est, '_arquivo.json'))) == {})
 js = open(os.path.join(V3, 'js', 'dials.js'), encoding='utf-8').read(); css = open(os.path.join(V3, 'css', 'dials.css'), encoding='utf-8').read()
 confere('o nível tem a foto apagada em volta da janela (fantasma)', 'function dlFantasma' in js and '#dl-fan' in css)

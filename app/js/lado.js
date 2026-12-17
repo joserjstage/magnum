@@ -1,4 +1,4 @@
-/* J.R.J · Arquivo (v3) · a lateral (arquivo, temas, álbuns, sugestões), os comandos, o menu e o teclado. */
+/* Magnum · a lateral (arquivo, temas, álbuns, sugestões), os comandos, o menu e o teclado. */
 'use strict';
 
 function lado() {

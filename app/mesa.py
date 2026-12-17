@@ -1,4 +1,4 @@
-"""J.R.J · Arquivo (v3) · mesa: os textos que o José escreve na mesa do álbum, levados para o PDF da revelação.
+"""Magnum · mesa: os textos que o dono escreve na mesa do álbum, levados para o PDF da revelação.
 
 Na mesa (js/mesa.js) o álbum guarda:
   B.txt  = {sobre, fecho, lugar, equip, creditos, caps: {nome do capítulo: texto}}
@@ -41,7 +41,7 @@ def paginas(job, pags):
 
 
 def quebra(d, t, f, larg, max_linhas=0):
-    """parte o texto em linhas que cabem na largura; respeita as quebras que o José deu."""
+    """parte o texto em linhas que cabem na largura; respeita as quebras que o dono deu."""
     L = []
     for par in str(t).replace('\r', '').split('\n'):
         lin = ''

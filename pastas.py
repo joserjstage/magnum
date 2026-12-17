@@ -1,4 +1,4 @@
-"""Onde fica cada pasta. ROOT do servidor = J.R.J_FOTO/SISTEMA; os álbuns revelados ficam ao lado, em J.R.J_FOTO/LABORATORIO."""
+"""Onde fica cada pasta. ROOT do servidor = <dados>/sistema; os álbuns revelados ficam ao lado, em <dados>/LABORATORIO."""
 import os
 
 

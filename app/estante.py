@@ -1,4 +1,4 @@
-"""J.R.J · Arquivo (v3) · a estante: os álbuns já revelados, um livro por pasta de LABORATORIO.
+"""Magnum · a estante: os álbuns já revelados, um livro por pasta de LABORATORIO.
 
 Trazida do app antigo (estante.py da raiz). Um livro = LABORATORIO/<nome>/ com o que o laboratório (revela.py) gravou:
 <nome>.pdf, <nome>_leve.pdf, <nome>_contato.pdf, <nome>_NNN.jpg, _manifesto.json e _ampliado.json (os dois trazem o id do álbum).
@@ -142,7 +142,7 @@ def abrir(S, nome):
 
 
 def lixo(S, nome):
-    """O José jogou o livro fora: a pasta da revelação vai inteira para o Lixo do Mac. O álbum e os originais ficam."""
+    """O dono jogou o livro fora: a pasta da revelação vai inteira para o Lixo do Mac. O álbum e os originais ficam."""
     b = livros(S).get(nome)
     if not b: return {'ok': 0, 'erro': 'Este livro não está na estante.'}
     d = b['_pasta']

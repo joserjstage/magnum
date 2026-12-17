@@ -1,4 +1,4 @@
-/* J.R.J · Arquivo (v3) · a abertura: o começo do app. O arquivo de anos como gaveta de pastas suspensas,
+/* Magnum · a abertura: o começo do app. O arquivo de anos como gaveta de pastas suspensas,
    uma pasta por ano, na cor do ano (a paleta das pastas do app antigo). Clicar numa pasta entra na mesa do ano. */
 'use strict';
 

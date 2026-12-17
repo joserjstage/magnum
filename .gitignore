@@ -6,3 +6,4 @@ app/cache/
 nativo/saida/
 *.log
 .DS_Store
+.claude/

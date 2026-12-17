@@ -1,7 +1,7 @@
-"""J.R.J · Arquivo (v3) · o editor: a proposta de ordem, capítulos e cortes de um álbum fechado.
+"""Magnum · o editor: a proposta de ordem, capítulos e cortes de um álbum fechado.
 
 O editor olha a sequência do álbum em folhas de contato numeradas e escreve uma proposta. Ela é só proposta:
-mora num arquivo à parte, ao lado do estado (_arquivo_editor.json), e o app não muda nada até o José aceitar.
+mora num arquivo à parte, ao lado do estado (_arquivo_editor.json), e o app não muda nada até o dono aceitar.
 
   _arquivo_editor.json = {albumId: {feito, nome, base: [pids na ordem em que o editor viu], ordem: [pids],
       capitulos: [{antes: pid, nome}], cortes: {pid: porquê}, abertura: pid, sequencia: texto, notas: {pid: porquê}}}
@@ -39,7 +39,7 @@ def propostas(estado):
 
 
 def sequencia(E, aid):
-    """A sequência do álbum como o José a deixou: sem descartadas nem removidas. Devolve (pids, {pid: capítulo que abre nela})."""
+    """A sequência do álbum como o dono a deixou: sem descartadas nem removidas. Devolve (pids, {pid: capítulo que abre nela})."""
     B = (E.get('albuns') or {}).get(aid) or {}; flag = E.get('flag') or {}
     pids, caps, cap = [], {}, None
     for x in B.get('itens') or []:

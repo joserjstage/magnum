@@ -27,7 +27,7 @@ def confere(nome, cond):
     global ok; print(('ok   ' if cond else 'FALHA') + ' ' + nome); ok = ok and bool(cond)
 
 c, b = get('/catalogo'); C = json.loads(b)
-confere('catálogo traz a pasta do José e ignora a junção', c == 200 and [P['s'] for P in C['pastas']] == ['PASTA_A'] and len(C['pastas'][0]['f']) == 2)
+confere('catálogo traz a pasta do dono e ignora a junção', c == 200 and [P['s'] for P in C['pastas']] == ['PASTA_A'] and len(C['pastas'][0]['f']) == 2)
 confere('a sugestão do editor vem só como marca', C['pastas'][0]['f'][0][5] == 1 and C['pastas'][0]['f'][1][5] == 0)
 c, b = get('/estado'); E = json.loads(b)
 confere('importa as marcas do app antigo e ignora foto que não existe', E['flag'] == {'PASTA_A/0000.jpg': 1, 'PASTA_A/0001.jpg': 0})

@@ -1,4 +1,4 @@
-"""J.R.J · Arquivo (v3) · o livro: a revelação volta a ser o livro do app antigo.
+"""Magnum · o livro: a revelação volta a ser o livro do app antigo.
 
 O app antigo (app/app.js, pdfDoc e contato) montava o álbum em HTML e o Chrome imprimia: capa em serifada, página de
 texto, folha vegetal de capítulo com a primeira foto velada, uma foto por página e, no fim, a PROVA DE CONTATO: tiras de
@@ -372,7 +372,7 @@ def imprime(html, pdf, parar=lambda: False, limite=1500):
     c = chrome()
     if not c: return SEM_CHROME
     if os.path.exists(pdf): os.remove(pdf)
-    prof = tempfile.mkdtemp(prefix='jrjpdf-')
+    prof = tempfile.mkdtemp(prefix='magnumpdf-')
     try:
         p = subprocess.Popen([c, '--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--user-data-dir=' + prof,
                               '--no-pdf-header-footer', '--virtual-time-budget=60000', '--run-all-compositor-stages-before-draw',

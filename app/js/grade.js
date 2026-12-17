@@ -1,4 +1,4 @@
-/* J.R.J · Arquivo (v3) · a grade: todas as fotos da fonte, rolagem virtual, seleção, arrastar. */
+/* Magnum · a grade: todas as fotos da fonte, rolagem virtual, seleção, arrastar. */
 'use strict';
 const GR = { linhas: [], cols: 1, gap: 10, total: 0, de: -1, ate: -1, pos: new Map() };
 const CAB_H = 54;
@@ -37,7 +37,7 @@ function mesaLiga() { const t = A.fonte.tipo; return (t === 'ano' || t === 'fora
 function mesaPinta() {   // a mesa: cada lote são pilhas de cromos (selecionadas, descartadas, por ver), como no app antigo
   const f = A.fonte, E = A.E, Ms = montesDe(f.tipo === 'tudo' ? '*' : f.tipo === 'fora' ? 'fora' : f.id).filter(M => !M.alb);
   const cromo = x => { const r = (x.w || 3) / (x.h || 2), m = 74; return `<span class="sd"><img src="${url(x, true)}" loading="lazy" draggable="false" alt="" style="width:${(r >= 1 ? m : m * r).toFixed(1)}%;aspect-ratio:${r.toFixed(4)}"><em>${esc(String(x.id).replace(/\.\w+$/, '').slice(-3))}</em></span>`; };
-  const pilha = (L, est, rot) => !L.length ? '' : `<div class="pl pl-${est}${L.length > 2 ? ' p3' : L.length > 1 ? ' p2' : ''}" data-pilha="${est}">${slide(L[0])}<label><b>${L.length}</b> ${rot(L.length)}</label></div>`;
+  const pilha = (L, est, rot) => !L.length ? '' : `<div class="pl pl-${est}${L.length > 2 ? ' p3' : L.length > 1 ? ' p2' : ''}" data-pilha="${est}">${cromo(L[0])}<label><b>${L.length}</b> ${rot(L.length)}</label></div>`;
   $('#pista').style.height = 'auto';
   $('#pista').innerHTML = `<div class="mesa">${Ms.map(M => {
     const S = [], D = [], V = []; M.fotos.forEach(x => { const w = E.flag[x.p]; w === 1 ? S.push(x) : w === 0 ? D.push(x) : w == null && V.push(x); });
@@ -254,7 +254,7 @@ async function arquivosDe(dt) {
 document.addEventListener('drop', async e => {
   if (!deFora(e)) return; e.preventDefault(); limpaF();
   const a = alvoFinder(e); if (!a) return aviso('Solte as fotos em cima de um lote.');
-  const slug = pastaDoMonte(a.k); if (!slug) return aviso('Este lote não é uma pasta do SSD. Solte as fotos num lote que veio de uma pasta.');
+  const slug = pastaDoMonte(a.k); if (!slug) return aviso('Este lote não é uma pasta de fotos. Solte as fotos num lote que veio de uma pasta.');
   const lendo = arquivosDe(e.dataTransfer), nomeM = nomeDe(a.k), Fs = await lendo;      // a lista tem de ser pedida antes de qualquer espera
   if (!Fs.length) return aviso('Não achei fotos no que você soltou.');
   let ok = 0, rep = 0, erro = 0, pasta = ''; const pids = [];

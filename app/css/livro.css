@@ -1,4 +1,4 @@
-/* J.R.J · Arquivo (v3) · o livro: o seletor de fonte na Ficha da mesa */
+/* Magnum · o livro: o seletor de fonte na Ficha da mesa */
 .lv-fl select{font:13px/1.4 var(--fd);color:var(--ink);background:#fbf9f3;border:1px solid var(--rule);border-radius:3px;padding:5px 7px;width:100%;box-sizing:border-box}
 .lv-fl select:focus{outline:0;border-color:var(--sel);background:#fff}
 

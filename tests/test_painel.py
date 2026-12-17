@@ -1,6 +1,6 @@
 """Arquivo v3 · painel: o painel de ajuste do app antigo, inteiro, no v3.
 O que é novo no ajuste (aj.rot, aj.crop) tem de dar o mesmo enquadramento na lupa, na miniatura e na revelação;
-o giro de 90 e o corte que ficaram no app antigo valem como padrão calculado, sem gravar; o do José vence.
+o giro de 90 e o corte que ficaram no app antigo valem como padrão calculado, sem gravar; o do dono vence.
 Roda lupa.js e dials.js no Node com uma página de mentira e o laboratório numa prévia de mentira. Não toca no estado real."""
 import os as _os; _os.environ['MAGNUM_CONFIG'] = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'config_teste.json')   # testes não leem o config.json de quem roda
 import json, math, os, re, subprocess, sys, tempfile
@@ -33,7 +33,7 @@ ctx.A.E.aj[g.p] = { v: 'b' }; r('painel(g)'); R.painelPb = P.innerHTML; delete c
 // o formato do que já está gravado não muda
 const velhos = [{ ang: -1.8, fx: { l: -0.8, c: 0.35 }, v: 'b' }, { v: 'c' }, { ang: 0.4 }, { fx: { e: 0, c: -0.29 } }];
 R.velhos = velhos.map(a => { r('ajPoe')('S/9.jpg', structuredClone(a)); return [a, structuredClone(ctx.A.E.aj['S/9.jpg'])]; }); delete ctx.A.E.aj['S/9.jpg'];
-// rot e crop: gravar, limpar, e o zero do José em foto com proposta
+// rot e crop: gravar, limpar, e o zero do dono em foto com proposta
 r('ajPoe')('S/1.jpg', { rot: 450, crop: { ratio: '1:1', cx: 2, cy: .25, scale: .1 } }); R.guarda = aj()['S/1.jpg'];
 r('ajPoe')('S/1.jpg', { rot: 0, crop: { ratio: 'orig', cx: .5, cy: .5, scale: 1 } }); R.neutroSemProposta = aj()['S/1.jpg'] === undefined;
 R.padrao = r('dlGeoDe(g)'); R.nadaGravado = aj()['S/2.jpg'] === undefined;
@@ -82,14 +82,14 @@ confere('o formato dos ajustes que já existem não muda', len(R['velhos']) == 4
 confere('rot e crop entram no ajuste, arredondados e dentro dos limites', R['guarda'] == {'rot': 90, 'crop': {'ratio': '1:1', 'cx': 1, 'cy': 0.25, 'scale': 0.3}}, R['guarda'])
 confere('giro zero e corte neutro não gravam nada em foto sem proposta', R['neutroSemProposta'])
 confere('giro de 90 e corte do app antigo valem como padrão, sem gravar', R['padrao'] == {'rot': 90, 'ang': 0, 'crop': {'ratio': 'orig', 'cx': 0.4, 'cy': 0.5, 'scale': 0.8}} and R['nadaGravado'], R['padrao'])
-confere('zerados pelo José em foto com proposta ficam zerados', R['zeroComProposta'] == {'rot': 0, 'crop': {'ratio': 'orig', 'cx': 0.5, 'cy': 0.5, 'scale': 1}} and R['zeroDe']['rot'] == 0 and R['zeroDe']['crop']['scale'] == 1, R['zeroComProposta'])
-confere('campo a campo: o José muda o giro e o corte proposto continua', R['soRot']['rot'] == 180 and R['soRot']['crop']['scale'] == 0.8)
+confere('zerados pelo dono em foto com proposta ficam zerados', R['zeroComProposta'] == {'rot': 0, 'crop': {'ratio': 'orig', 'cx': 0.5, 'cy': 0.5, 'scale': 1}} and R['zeroDe']['rot'] == 0 and R['zeroDe']['crop']['scale'] == 1, R['zeroComProposta'])
+confere('campo a campo: o dono muda o giro e o corte proposto continua', R['soRot']['rot'] == 180 and R['soRot']['crop']['scale'] == 0.8)
 T_ = R['t']
 confere('girar: 90 à direita, de volta, 180; um desfazer por toque', T_['girar'][0] == {'rot': 90} and T_['girar2'][0] is None and T_['g180'][0] == {'rot': 180} and [T_[k][1] for k in ('girar', 'girar2', 'g180')] == [1, 1, 1] and T_['girar'][2] == ['Giro de 90°', 'aj'], T_['girar'])
 confere('proporção: Quadrado grava o corte; Original sem aperto volta a não ter corte', T_['quadrado'][0] == {'crop': {'ratio': '1:1', 'cx': 0.5, 'cy': 0.5, 'scale': 1}} and T_['original'][0] is None, T_['quadrado'])
 confere('passos do endireitar partem do giro que está valendo (o proposto)', T_['mais'][0] == {'ang': 1.6} and T_['menos1'][0] == {'ang': 0.6} and T_['zeroAng'][0] == {'ang': 0}, T_['mais'])
 confere('Horizonte, pelo editor: aplica o giro proposto', T_['hor'][0] == {'ang': 1.5})
-confere('Proposta do editor tira o ajuste do José e deixa a versão', T_['prop'][0] == {'v': 'b'}, T_['prop'][0])
+confere('Proposta do editor tira o ajuste do dono e deixa a versão', T_['prop'][0] == {'v': 'b'}, T_['prop'][0])
 confere('Sem ajuste: zera tons e enquadramento, deixa a versão (o zero do giro proposto fica escrito)', T_['zero'][0] == {'v': 'b', 'ang': 0}, T_['zero'][0])
 confere('Sem ajuste em foto com giro de 90 e corte propostos: o zero fica escrito; Proposta do editor devolve', T_['zeroG'][0] == {'rot': 0, 'crop': {'ratio': 'orig', 'cx': 0.5, 'cy': 0.5, 'scale': 1}} and T_['propG'][0] is None and T_['girarG'][0] == {'rot': 180}, T_['zeroG'])
 confere('Incluir e Tirar marcam a foto (1 e 0)', R['flags'] == [[1, 'S/1.jpg'], [0, 'S/1.jpg']])
@@ -112,11 +112,11 @@ for i in range(6):
 json.dump({'slug': 'PASTA_A', 'origem': T, 'photos': fotos}, open(os.path.join(PREVIA, 'PASTA_A', 'album.json'), 'w'))
 open(os.path.join(PREVIA, 'data.js'), 'w').write('window.DATA=' + json.dumps({'gerado': 'teste', 'units': [{'slug': 'PASTA_A', 'titulo': 'A', 'ano': '2020', 'ordem': []}], 'pools': {'PASTA_A': {'origem': T, 'photos': fotos}}, 'montinhos': {}}) + ';')
 p = lambda i: 'PASTA_A/%04d.jpg' % i
-# app antigo: o José cortou a 0 (vence a curadoria), o editor acertou a 1 a pedido (ST.prop vence), o José deixou a 5 sem ajuste; a nota da 3 veio de um pedido de álbum (whyA)
+# app antigo: o dono cortou a 0 (vence a curadoria), o editor acertou a 1 a pedido (ST.prop vence), o dono deixou a 5 sem ajuste; a nota da 3 veio de um pedido de álbum (whyA)
 json.dump({'aj': {'PASTA_A': {'0000.jpg': {'ang': 0.5, 'crop': {'ratio': 'rot', 'cx': 0.5, 'cy': 0.2, 'scale': 0.9}}, '0005.jpg': {}}}, 'prop': {'PASTA_A': {'0001.jpg': {'rot': 180}}}, 'whyA': {p(3): 'repete a 2'}},
           open(os.path.join(PREVIA, '_estado.json'), 'w'))
 velho = open(os.path.join(PREVIA, '_estado.json')).read()
-# v3: o José girou a 2 (vence o proposto) e zerou o corte da 3
+# v3: o dono girou a 2 (vence o proposto) e zerou o corte da 3
 ESTADO = {'t': 1, 'flag': {}, 'star': {}, 'temas': {}, 'sug': {}, 'ui': {}, 'presets': {},
           'aj': {p(2): {'rot': 90, 'v': 'b'}, p(3): {'crop': {'ratio': 'orig', 'cx': 0.5, 'cy': 0.5, 'scale': 1}}, p(4): {'rot': 90, 'crop': {'ratio': '1:1', 'cx': 0.5, 'cy': 0.5, 'scale': 0.5}}},
           'albuns': {'a1': {'nome': 'Teste', 'ano': '2020', 'alb': True, 'itens': [p(i) for i in range(6)]}}}
@@ -125,13 +125,13 @@ os.environ.pop('ARQ_ESTADO', None); os.environ['ARQ_LAB'] = os.path.join(T, 'lab
 sys.argv = ['serve.py', PREVIA, '8896']; sys.path.insert(0, V3)
 import serve, revela, painel
 PA = json.loads(serve.catalogo())['pastas'][0]
-confere('catálogo: giro de 90 e corte pela regra do app antigo (José, depois o acerto do editor, depois a curadoria), só de quem tem',
+confere('catálogo: giro de 90 e corte pela regra do app antigo (dono, depois o acerto do editor, depois a curadoria), só de quem tem',
         PA.get('g') == {'0000.jpg': {'crop': {'ratio': 'rot', 'cx': 0.5, 'cy': 0.2, 'scale': 0.9}}, '0001.jpg': {'rot': 180}, '0002.jpg': {'rot': 270}, '0003.jpg': {'crop': {'ratio': '1:1', 'cx': 0.5, 'cy': 0.5, 'scale': 0.5}}}, PA.get('g'))
 confere('catálogo: a nota do editor de cada foto (a do pedido de álbum vence)', PA.get('y') == {'0000.jpg': 'abre a série', '0002.jpg': 'fora do tema', '0003.jpg': 'repete a 2'}, PA.get('y'))
 confere('catálogo: as casas da foto continuam como eram (o acerto do editor na 1 não tinha giro fino)', [len(f) for f in PA['f']] == [7] * 6 and set(PA) == {'s', 't', 'alb', 'ano', 'd', 'lugar', 'fora', 'f', 'g', 'y'}, [len(f) for f in PA['f']])
 job = revela.monta(serve, 'a1'); F = {f['id']: f for f in job['fotos']}
-confere('laboratório: sem escolha do José valem o giro de 90 e o corte propostos', F['0000.jpg']['aj'] == {'crop': {'ratio': 'rot', 'cx': 0.5, 'cy': 0.2, 'scale': 0.9}} and F['0001.jpg']['aj'] == {'rot': 180}, [F['0000.jpg']['aj'], F['0001.jpg']['aj']])
-confere('laboratório: o giro e o corte do José vencem; o corte que ele zerou fica zerado', F['0002.jpg']['aj'] == {'v': 'b', 'rot': 90} and F['0003.jpg']['aj'] == {} and F['0004.jpg']['aj'] == {'rot': 90, 'crop': {'ratio': '1:1', 'cx': 0.5, 'cy': 0.5, 'scale': 0.5}}, [F[k]['aj'] for k in ('0002.jpg', '0003.jpg', '0004.jpg')])
+confere('laboratório: sem escolha do dono valem o giro de 90 e o corte propostos', F['0000.jpg']['aj'] == {'crop': {'ratio': 'rot', 'cx': 0.5, 'cy': 0.2, 'scale': 0.9}} and F['0001.jpg']['aj'] == {'rot': 180}, [F['0000.jpg']['aj'], F['0001.jpg']['aj']])
+confere('laboratório: o giro e o corte do dono vencem; o corte que ele zerou fica zerado', F['0002.jpg']['aj'] == {'v': 'b', 'rot': 90} and F['0003.jpg']['aj'] == {} and F['0004.jpg']['aj'] == {'rot': 90, 'crop': {'ratio': '1:1', 'cx': 0.5, 'cy': 0.5, 'scale': 0.5}}, [F[k]['aj'] for k in ('0002.jpg', '0003.jpg', '0004.jpg')])
 P = revela.pecas(); ex = P.export
 tam = lambda i: revela.pronta(F['%04d.jpg' % i], P)[0].size
 confere('ampliação: em pé com o giro de 90, quadrada com o corte, inteira sem nada', tam(2) == (800, 1200) and tam(4) == (400, 400) and tam(3) == (1200, 800) and tam(5) == (1200, 800), [tam(i) for i in (2, 4, 3, 5)])

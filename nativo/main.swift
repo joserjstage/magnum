@@ -1,9 +1,11 @@
-// J.R.J · Arquivo: janela nativa do Mac para o app (v3). Liga o servidor ao abrir e desliga ao fechar.
+// Magnum: janela nativa do Mac para o app. Liga o servidor ao abrir e desliga ao fechar.
+// A pasta do projeto vem de Resources/raiz.txt, escrito por monta.sh.
 import Cocoa
 import WebKit
 
 let PORTA = 8800
-let RAIZ = NSHomeDirectory() + "/dev/jrj-foto"
+let RAIZ = ((try? String(contentsOfFile: Bundle.main.path(forResource: "raiz", ofType: "txt") ?? "", encoding: .utf8)) ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+let NOME = "Magnum"
 let ENDERECO = URL(string: "http://localhost:\(PORTA)/")!
 
 func noAr() -> Bool {
@@ -29,7 +31,7 @@ final class App: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigationDele
         web.allowsMagnification = true
         let tela = NSScreen.main?.visibleFrame ?? NSRect(x: 0, y: 0, width: 1440, height: 900)
         janela = NSWindow(contentRect: tela.insetBy(dx: 40, dy: 30), styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView], backing: .buffered, defer: false)
-        janela.title = "J.R.J · Arquivo"
+        janela.title = NOME
         janela.titlebarAppearsTransparent = true; janela.titleVisibility = .hidden
         janela.backgroundColor = NSColor(calibratedRed: 0.95, green: 0.94, blue: 0.91, alpha: 1)
         janela.minSize = NSSize(width: 900, height: 600)
@@ -45,20 +47,20 @@ final class App: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigationDele
         if !noAr() {
             let p = Process()
             p.executableURL = URL(fileURLWithPath: RAIZ + "/.venv/bin/python")
-            p.arguments = [RAIZ + "/v3/serve.py", String(PORTA)]
+            p.arguments = [RAIZ + "/app/serve.py", String(PORTA)]
             p.currentDirectoryURL = URL(fileURLWithPath: RAIZ)
-            let log = NSHomeDirectory() + "/Library/Logs/jrj-foto.log"
+            let log = NSHomeDirectory() + "/Library/Logs/magnum.log"
             if !FileManager.default.fileExists(atPath: log) { FileManager.default.createFile(atPath: log, contents: nil) }
             if let h = FileHandle(forWritingAtPath: log) { h.seekToEndOfFile(); p.standardOutput = h; p.standardError = h }
             do { try p.run(); servidor = p } catch { DispatchQueue.main.async { self.falha("O servidor não ligou.\n\(error.localizedDescription)") }; return }
             var i = 0
             while !noAr() && i < 40 { usleep(250_000); i += 1 }
-            if !noAr() { DispatchQueue.main.async { self.falha("O servidor não respondeu.\nVeja ~/Library/Logs/jrj-foto.log") }; return }
+            if !noAr() { DispatchQueue.main.async { self.falha("O servidor não respondeu.\nVeja ~/Library/Logs/magnum.log") }; return }
         }
         DispatchQueue.main.async { self.web.load(URLRequest(url: ENDERECO)) }
     }
 
-    func falha(_ t: String) { let a = NSAlert(); a.messageText = "J.R.J · Arquivo"; a.informativeText = t; a.runModal() }
+    func falha(_ t: String) { let a = NSAlert(); a.messageText = NOME; a.informativeText = t; a.runModal() }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ a: NSApplication) -> Bool { true }
     func applicationWillTerminate(_ n: Notification) { if let p = servidor, p.isRunning { p.terminate() } }
@@ -96,7 +98,7 @@ final class App: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigationDele
         let m = NSMenu()
         func sub(_ t: String, _ itens: [NSMenuItem]) { let i = NSMenuItem(); let s = NSMenu(title: t); itens.forEach { s.addItem($0) }; i.submenu = s; m.addItem(i) }
         func it(_ t: String, _ a: Selector?, _ k: String, _ alvo: AnyObject? = nil, _ mod: NSEvent.ModifierFlags = .command) -> NSMenuItem { let i = NSMenuItem(title: t, action: a, keyEquivalent: k); i.keyEquivalentModifierMask = mod; i.target = alvo; return i }
-        sub("J.R.J · Arquivo", [it("Ocultar", #selector(NSApplication.hide(_:)), "h"), .separator(), it("Encerrar", #selector(NSApplication.terminate(_:)), "q")])
+        sub(NOME, [it("Ocultar", #selector(NSApplication.hide(_:)), "h"), .separator(), it("Encerrar", #selector(NSApplication.terminate(_:)), "q")])
         sub("Editar", [it("Desfazer", Selector(("undo:")), "z"), it("Refazer", Selector(("redo:")), "z", nil, [.command, .shift]), .separator(),
                        it("Recortar", #selector(NSText.cut(_:)), "x"), it("Copiar", #selector(NSText.copy(_:)), "c"), it("Colar", #selector(NSText.paste(_:)), "v"), it("Selecionar tudo", #selector(NSText.selectAll(_:)), "a")])
         sub("Visualizar", [it("Início", #selector(inicio), "0", self), it("Recarregar", #selector(recarrega), "r", self), .separator(),

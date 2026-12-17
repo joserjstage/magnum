@@ -1,4 +1,4 @@
-/* J.R.J · Arquivo (v3) · o laboratório: envelope de papel pardo com etiqueta, caixinhas de serviço e a fila.
+/* Magnum · o laboratório: envelope de papel pardo com etiqueta, caixinhas de serviço e a fila.
    Cores do papel pardo vêm do envelope do app antigo (mesa.css, .env); o resto usa as variáveis de app.css. */
 #revela{position:fixed;inset:0;z-index:118;background:rgba(20,18,15,.66);display:flex;padding:28px;overflow:auto;user-select:none}
 .rv-mesa{margin:auto;display:grid;grid-template-columns:minmax(0,540px) minmax(0,330px);gap:36px;align-items:start;width:100%;max-width:910px}

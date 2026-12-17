@@ -1,4 +1,4 @@
-/* J.R.J · Arquivo (v3). Uma tela só: lateral, grade, barra de teclas. Laranja = selecionada. */
+/* Magnum. Uma tela só: lateral, grade, barra de teclas. Laranja = selecionada. */
 :root{--papel:#f3f1ea;--mesa:#e4e1d8;--tinta:#1d1a15;--cinza:#7d766a;--linha:#d3cec1;--lar:#e2561b;--lar2:#a9441a;--mold:#fbfaf6;
   --sans:"Montserrat","Helvetica Neue",Helvetica,Arial,sans-serif;--mono:"JetBrains Mono","SF Mono",Menlo,monospace}
 *{box-sizing:border-box}

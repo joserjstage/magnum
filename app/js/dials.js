@@ -1,6 +1,6 @@
-/* J.R.J · Arquivo (v3) · dials: o painel de ajuste do app antigo, inteiro, como aparelho
+/* Magnum · dials: o painel de ajuste do app antigo, inteiro, como aparelho
    (curva de tons, botões de girar, versão, cor, endireitar, girar, corte, guias, cortina),
-   e a miniatura da grade já com o ajuste do José.
+   e a miniatura da grade já com o ajuste do dono.
    O botão de girar só manda no <input type=range data-rg> escondido dentro dele: quem grava os tons e o giro continua sendo
    o lupa.js (eventos input e change, com desfazer). A conta de ajLut e ajPixels não é tocada aqui.
    O que é novo no ajuste: aj.rot (giro de 90) e aj.crop {ratio, scale, cx, cy}; o enquadramento é a conta de geo() do app antigo,
@@ -98,9 +98,9 @@ const dl3 = v => Math.round(v * 1000) / 1000;
 const dlAngT = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1).replace('.', ',') + '°';   // o rótulo do botão de endireitar, com sinal, como no app antigo
 function dlCorte(c) { c = c || {}; return { ratio: c.ratio === '1:1' || c.ratio === 'rot' ? c.ratio : 'orig', cx: dl3(Math.max(0, Math.min(1, c.cx ?? .5))), cy: dl3(Math.max(0, Math.min(1, c.cy ?? .5))), scale: dl3(Math.max(.3, Math.min(1, +c.scale || 1))) }; }
 const dlNeutro = c => !c || ((c.ratio || 'orig') === 'orig' && (c.scale || 1) >= .999 && Math.abs((c.cx ?? .5) - .5) < .001 && Math.abs((c.cy ?? .5) - .5) < .001);
-/* o que vale na tela: o giro de 90 e o corte do José; sem eles, os propostos (f.g, do catálogo: o que ele ou o editor deixaram no app antigo) */
+/* o que vale na tela: o giro de 90 e o corte do dono; sem eles, os propostos (f.g, do catálogo: o que ele ou o editor deixaram no app antigo) */
 function dlGeoDe(f) { const a = A.E.aj[f.p] || {}, g = f.g || {}; return { rot: a.rot != null ? +a.rot || 0 : +g.rot || 0, ang: ajDe(f).ang, crop: a.crop || g.crop || null }; }
-function dlGuarda(o, a, f) {   // chamado por ajPoe (lupa.js): rot e crop entram no que é gravado; zerado pelo José em foto com proposta fica zero
+function dlGuarda(o, a, f) {   // chamado por ajPoe (lupa.js): rot e crop entram no que é gravado; zerado pelo dono em foto com proposta fica zero
   if (!a) return; const g = (f && f.g) || {};
   if (a.rot != null) { const r = ((Math.round(+a.rot / 90) * 90) % 360 + 360) % 360; if (r || g.rot) o.rot = r; }
   if (a.crop) { const c = dlCorte(a.crop); if (!dlNeutro(c) || g.crop) o.crop = c; }
@@ -195,7 +195,7 @@ async function dlLeds() {   // Preto e Branco acendem quando mais de 1% da foto 
 const DL_T = [['Fria', -1, '#7fa6c9'], ['Fresca', -.5, '#b5cbdc'], ['Neutra', 0, '#e9e5da'], ['Morna', .5, '#e8c38a'], ['Quente', 1, '#e0975a']];
 const DL_FMT = { esc: v => Math.round(v) + '%', ecx: v => v < 49.9 ? '◂ ' + Math.round(50 - v) : v > 50.1 ? Math.round(v - 50) + ' ▸' : 'meio', ecy: v => v < 49.9 ? '▴ ' + Math.round(50 - v) : v > 50.1 ? Math.round(v - 50) + ' ▾' : 'meio', cmp: v => Math.round(v) + '%' };
 function dialPainel(f) {
-  const el = $('#l-painel'), a = ajDe(f), fx = a.fx, v = a.v, pb = a.pb, ve = edVer(f), q = dlGeoDe(f), g = dlGeo(f, q), c = q.crop || {};   // o que vale na tela: o do José, senão o do editor
+  const el = $('#l-painel'), a = ajDe(f), fx = a.fx, v = a.v, pb = a.pb, ve = edVer(f), q = dlGeoDe(f), g = dlGeo(f, q), c = q.crop || {};   // o que vale na tela: o do dono, senão o do editor
   const ativo = document.activeElement, foco = ativo && el.contains(ativo) && ativo.closest('[data-dk]') ? ativo.closest('[data-dk]').dataset.dk : null;
   const pres = Object.keys(PRESETS).concat(Object.keys(A.E.presets)), fil = fx.f && AJF[fx.f] ? fx.f : 'sem', nn = i => String(i).padStart(2, '0');
   const VER = [['t', 'Original'], ['c', 'Cor'], ['b', 'P&amp;B']], meu = A.E.aj[f.p] || {}, fl = (A.E.flag || {})[f.p], alb = A.albumDe && A.albumDe.get(f.p), B = alb && A.E.albuns && A.E.albuns[alb];

@@ -1,4 +1,4 @@
-/* J.R.J · Arquivo (v3) · a foto grande (lupa) e o Revelar.
+/* Magnum · a foto grande (lupa) e o Revelar.
    Os ajustes são só números guardados ao lado da foto (aj.fx); o original nunca muda.
    A conta é a mesma do app antigo e do export.py, para o JPG final sair igual à tela. */
 'use strict';
@@ -50,9 +50,9 @@ function ajLimpo(a) {   // guarda só o que saiu do padrão
   if (Object.keys(fx).length) o.fx = fx; if (a && a.v) o.v = a.v; if (a && a.ang && Math.abs(a.ang) > .04) o.ang = Math.round(a.ang * 10) / 10;
   return o;
 }
-function ajPoe(p, a) { const o = ajLimpo(a), f = A.F && A.F.get(p); if (f && f.ea && a && a.ang != null && o.ang == null) o.ang = 0; if (typeof dlGuarda === 'function') dlGuarda(o, a, f); Object.keys(o).length ? A.E.aj[p] = o : delete A.E.aj[p]; }   // giro zerado pelo José em foto com giro proposto: guarda o zero
-/* A edição do editor é o padrão, como no app antigo: sem escolha do José vale a minha cor ('c') e o giro proposto (f.ea, do catálogo).
-   O que o José guardou em A.E.aj vence, campo a campo, e nada é gravado por causa do padrão. Versões: 't' original da câmera, 'c' cor, 'b' P&B. */
+function ajPoe(p, a) { const o = ajLimpo(a), f = A.F && A.F.get(p); if (f && f.ea && a && a.ang != null && o.ang == null) o.ang = 0; if (typeof dlGuarda === 'function') dlGuarda(o, a, f); Object.keys(o).length ? A.E.aj[p] = o : delete A.E.aj[p]; }   // giro zerado pelo dono em foto com giro proposto: guarda o zero
+/* A edição do editor é o padrão, como no app antigo: sem escolha do dono vale a minha cor ('c') e o giro proposto (f.ea, do catálogo).
+   O que o dono guardou em A.E.aj vence, campo a campo, e nada é gravado por causa do padrão. Versões: 't' original da câmera, 'c' cor, 'b' P&B. */
 const edVer = f => 'c';
 function ajDe(f) { const a = A.E.aj[f.p] || {}; return { v: a.v || edVer(f), fx: a.fx || {}, ang: a.ang != null ? +a.ang : +f.ea || 0, pb: a.v === 'b' || (a.v !== 'c' && !!f.bw) }; }
 function ajGiro(f, ang = ajDe(f).ang) { if (!ang) return ''; const r = Math.abs(ang) * Math.PI / 180; return `transform:rotate(${-ang}deg) scale(${(Math.cos(r) + Math.sin(r) * Math.max(f.w / f.h, f.h / f.w)).toFixed(4)})`; }
@@ -133,7 +133,7 @@ function lupaClique(e) {
   if (k === 'f0') return flagTecla(0); if (k === 'f1') return flagTecla(1); if (k === 'f2') return flagTecla(2); if (k === 'fu') return flagTecla(null);
   if (/^st\d$/.test(k)) { const n = +k[2]; marcaEstrela((A.E.star[A.foco] || 0) === n ? 0 : n); return lupaPinta(); }
   if (k === 'tema') { const r = b.getBoundingClientRect(); return menuFoto({ clientX: r.left, clientY: r.top - 320 }, A.foco); }
-  if (/^v[tcb]$/.test(k)) return ajMuda(a => { a.v = k[1]; }, 'Versão da foto');   // t original da câmera, c cor, b P&B: a escolha do José fica escrita
+  if (/^v[tcb]$/.test(k)) return ajMuda(a => { a.v = k[1]; }, 'Versão da foto');   // t original da câmera, c cor, b P&B: a escolha do dono fica escrita
   if (/^fi/.test(k)) return ajMuda(a => { a.fx.f = k.slice(2); }, 'Filtro do P&B');
   if (k === 'zera') return ajMuda(a => { a.fx = {}; delete a.ang; }, 'Ajustes zerados');
   if (k === 'copia') return ajCopia(); if (k === 'cola') return ajCola();

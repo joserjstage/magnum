@@ -1,4 +1,4 @@
-/* J.R.J · Arquivo (v3) · Contato: a passada dura no álbum fechado.
+/* Magnum · Contato: a passada dura no álbum fechado.
    A sequência do álbum vira folha de contato em tiras de filme. O lápis vermelho marca as que ficam.
    A marca é a estrela (A.E.star): 1 fica, 2 forte, 3 abertura. O corte põe flag 0 nas não marcadas:
    elas saem da sequência e continuam no álbum, na faixa Descartadas. Nada some, tudo se desfaz. */
@@ -11,7 +11,7 @@ const MG_NOME = ['sem marca', 'fica', 'forte', 'abertura'];
 const mgNv = p => Math.min(3, A.E.star[p] || 0);
 const mgAlbum = () => A.E.albuns[MG.id];
 function mgAlvo() { const u = A.E.ui || {}, n = u.mgAlvo && +u.mgAlvo[MG.id]; return n > 0 ? n : LIMITE; }
-function mgSeq(soMarcadas) {   // a sequência do álbum (sem descartadas nem removidas), na ordem do José; cap = capítulo que abre naquela foto
+function mgSeq(soMarcadas) {   // a sequência do álbum (sem descartadas nem removidas), na ordem do dono; cap = capítulo que abre naquela foto
   const B = mgAlbum(), R = []; if (!B) return R; let cap = null;
   for (const x of B.itens) {
     if (typeof x !== 'string') { cap = x.cap; continue; }

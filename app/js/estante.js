@@ -1,4 +1,4 @@
-/* J.R.J · Arquivo (v3) · a estante: os álbuns já revelados, um livro por pasta de LABORATORIO (estante.py).
+/* Magnum · a estante: os álbuns já revelados, um livro por pasta de LABORATORIO (estante.py).
    Trazida do app antigo (app/estante.js): nichos por ano, o mais novo em cima; os livros de pé, pela lombada.
    Clicar abre o livro para folhear. As teclas são sempre as mesmas, no mesmo lugar: PDF, PDF leve, Contato, Pasta, Álbum, Jogar fora.
    O que não existe fica apagado, não some.

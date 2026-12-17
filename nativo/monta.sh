@@ -1,24 +1,33 @@
 #!/bin/zsh
-# Compila a janela nativa e monta nativo/saida/J.R.J Arquivo.app. Ícone: o do app antigo, se existir.
+# Compila a janela nativa e monta nativo/saida/Magnum.app, apontada para esta pasta do projeto.
+# Precisa do Swift (xcode-select --install). Ícone: nativo/icone.icns, se existir.
 set -e
 cd "$(dirname "$0")"
-A="saida/J.R.J Arquivo.app"
+RAIZ="$(cd .. && pwd)"
+A="saida/Magnum.app"
 rm -rf saida && mkdir -p "$A/Contents/MacOS" "$A/Contents/Resources"
-swiftc -O -target arm64-apple-macos13.0 -o "$A/Contents/MacOS/arquivo" main.swift -framework Cocoa -framework WebKit
+B="$A/Contents/MacOS/magnum"
+swiftc -O -target arm64-apple-macos13.0 -o "$B.arm64" main.swift -framework Cocoa -framework WebKit
+if swiftc -O -target x86_64-apple-macos13.0 -o "$B.x86_64" main.swift -framework Cocoa -framework WebKit 2>/dev/null; then
+  lipo -create -output "$B" "$B.arm64" "$B.x86_64" && rm "$B.arm64" "$B.x86_64"     # Mac com Apple Silicon e com Intel
+else
+  mv "$B.arm64" "$B"
+fi
+printf '%s\n' "$RAIZ" > "$A/Contents/Resources/raiz.txt"
 [ -f icone.icns ] && cp icone.icns "$A/Contents/Resources/icone.icns"
 cat > "$A/Contents/Info.plist" <<P
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
-<key>CFBundleName</key><string>J.R.J · Arquivo</string>
-<key>CFBundleDisplayName</key><string>J.R.J · Arquivo</string>
-<key>CFBundleIdentifier</key><string>br.jrj.arquivo</string>
-<key>CFBundleExecutable</key><string>arquivo</string>
+<key>CFBundleName</key><string>Magnum</string>
+<key>CFBundleDisplayName</key><string>Magnum</string>
+<key>CFBundleIdentifier</key><string>local.magnum.app</string>
+<key>CFBundleExecutable</key><string>magnum</string>
 <key>CFBundleIconFile</key><string>icone</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleShortVersionString</key><string>3.0</string>
+<key>CFBundleShortVersionString</key><string>1.0</string>
 <key>CFBundleVersion</key><string>1</string>
-<key>LSMinimumSystemVersion</key><string>12.0</string>
+<key>LSMinimumSystemVersion</key><string>13.0</string>
 <key>NSHighResolutionCapable</key><true/>
 <key>NSAppTransportSecurity</key><dict><key>NSAllowsLocalNetworking</key><true/></dict>
 </dict></plist>

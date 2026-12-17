@@ -1,4 +1,4 @@
-/* J.R.J · Arquivo (v3) · dials: o Revelar como aparelho, e a janela da miniatura ajustada na grade */
+/* Magnum · dials: o Revelar como aparelho, e a janela da miniatura ajustada na grade */
 
 /* ---------- o aparelho: o painel de ajuste do app antigo, de cima para baixo ---------- */
 #l-painel{width:312px}
@@ -125,7 +125,7 @@
 .dl-lvl .lvbtn.ok i{width:14px;height:14px;border-radius:50%;background:#f26921}
 .dl-lvl .lvr.nivelado .lvbtn.ok i{background:#7dbb4a}
 
-/* ---------- grade: a janela do cromo com o ajuste do José (só nas fotos ajustadas) ---------- */
+/* ---------- grade: a janela do cromo com o ajuste do dono (só nas fotos ajustadas) ---------- */
 .c .dl-jan{position:absolute;overflow:hidden;background:#000;border-radius:1px;pointer-events:none;box-shadow:0 0 0 1px rgba(0,0,0,.55),0 0 0 2px #d9d5cb,0 0 0 2.5px rgba(0,0,0,.14)}
 .c .dl-jan img{position:static;inset:auto;display:block;width:100%;height:100%;object-fit:cover;background:none;border-radius:0;box-shadow:none}
 .c:has(>.dl-jan)>img{visibility:hidden}

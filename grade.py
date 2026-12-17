@@ -1,4 +1,4 @@
-"""Duas edições por foto, na linha do José (escuro, contraste, sombra fechada):
+"""Duas edições por foto (escuro, contraste, sombra fechada):
   c/ = minha cor   (balanço de branco parcial, pontos de preto/branco, curva S suave, sem clarear o meio)
   b/ = meu P&B     (mistura com filtro avermelhado, contraste alto, preto profundo, um pouco abaixo)
 Aplica por cima do ajuste de horizonte, quando houver. Só miniaturas da prévia.

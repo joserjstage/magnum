@@ -18,7 +18,7 @@ ok = True
 def confere(nome, cond):
     global ok; print(('ok   ' if cond else 'FALHA') + ' ' + nome); ok = ok and bool(cond)
 
-# ---- uma pasta com 10 fotos; álbum fechado com 9 (um capítulo do José no meio, uma descartada, uma removida)
+# ---- uma pasta com 10 fotos; álbum fechado com 9 (um capítulo do dono no meio, uma descartada, uma removida)
 for v in 'tcb': os.makedirs(os.path.join(PREVIA, 'P', v))
 fotos = []
 for i in range(10):
@@ -30,7 +30,7 @@ open(os.path.join(PREVIA, 'data.js'), 'w').write('window.DATA=' + json.dumps({'g
 p = lambda i: 'P/f%d.jpg' % i
 AJ = {p(0): {'v': 'b'}, p(1): {'ang': 3, 'fx': {'l': -0.5}}}
 E0 = {'t': 1, 'flag': {p(7): 0, p(8): 2}, 'star': {}, 'temas': {}, 'sug': {}, 'ui': {}, 'presets': {}, 'aj': AJ,
-      'albuns': {'a1': {'nome': 'Álbum', 'ano': '2026', 'alb': True, 'ordenado': 1, 'itens': [p(0), p(1), p(2), {'cap': 'Do José'}, p(3), p(4), p(5), p(6), p(7), p(8)]},
+      'albuns': {'a1': {'nome': 'Álbum', 'ano': '2026', 'alb': True, 'ordenado': 1, 'itens': [p(0), p(1), p(2), {'cap': 'Do dono'}, p(3), p(4), p(5), p(6), p(7), p(8)]},
                  'm1': {'nome': 'Montinho', 'ano': '2026', 'itens': [p(9)]}}}
 json.dump(E0, open(ESTADO, 'w'))
 soma = lambda f: hashlib.sha256(open(f, 'rb').read()).hexdigest()
@@ -42,12 +42,12 @@ import editor
 
 # ---- 1. a máquina em Python
 seq, caps = editor.sequencia(E0, 'a1')
-confere('a sequência que o editor vê não tem descartada nem removida', seq == [p(i) for i in range(7)] and caps == {p(3): 'Do José'})
+confere('a sequência que o editor vê não tem descartada nem removida', seq == [p(i) for i in range(7)] and caps == {p(3): 'Do dono'})
 confere('o arquivo do editor mora ao lado do estado (ARQ_ESTADO)', editor.caminho(ESTADO) == os.path.join(ONDE, '_arquivo_editor.json'))
 F = editor.folhas(PREVIA, ESTADO, 'a1', SAIDA, por=4)
 base = json.load(open(os.path.join(SAIDA, 'a1', 'base.json')))
 lista = open(os.path.join(SAIDA, 'a1', 'lista.txt')).read().strip().split('\n')
-confere('folhas numeradas: 7 fotos em folhas de 4 dão 2 folhas, com lista e base', len(F) == 2 and all(os.path.getsize(f) > 2000 for f in F) and base['base'] == seq and len(lista) == 7 and lista[3].startswith('4 | P/f3.jpg') and 'CAP Do José' in lista[3] and 'v=b' in lista[0])
+confere('folhas numeradas: 7 fotos em folhas de 4 dão 2 folhas, com lista e base', len(F) == 2 and all(os.path.getsize(f) > 2000 for f in F) and base['base'] == seq and len(lista) == 7 and lista[3].startswith('4 | P/f3.jpg') and 'CAP Do dono' in lista[3] and 'v=b' in lista[0])
 confere('as folhas saem na pasta de trabalho; a prévia e o estado ficam como estavam', ANTES == {f: soma(f) for f in ANTES} and soma(ESTADO) == ESTADO_ANTES and not os.path.exists(os.path.join(PREVIA, '_arquivo_editor.json')))
 
 # decisão com os números da folha: abre na 5, corta a 2 (sem lugar na ordem: fica depois da 1) e a 6; capítulo na 4
@@ -127,7 +127,7 @@ const p = i => 'P/f' + i + '.jpg', J = x => JSON.stringify(x);
   // aceitar tudo
   R("edAceita('tudo')");
   const tudoItens = [p(4), p(0), p(1), p(2), { cap: 'II · Serra' }, p(3), p(5), p(6), p(7), p(8)];
-  confere('aceitar tudo: ordem do editor, capítulo dele no lugar do antigo, descartada e removida do José no fim', J(A.E.albuns.a1.itens) === J(tudoItens));
+  confere('aceitar tudo: ordem do editor, capítulo dele no lugar do antigo, descartada e removida do dono no fim', J(A.E.albuns.a1.itens) === J(tudoItens));
   confere('aceitar tudo: corte é flag 0, a foto continua no álbum', A.E.flag[p(1)] === 0 && A.E.flag[p(5)] === 0 && A.E.flag[p(7)] === 0 && A.E.flag[p(8)] === 2 && [0, 2, 3, 4, 6].every(i => !(p(i) in A.E.flag)));
   confere('nada some: o álbum guarda as mesmas 9 fotos', J(A.E.albuns.a1.itens.filter(x => typeof x === 'string').sort()) === J(D.estado.albuns.a1.itens.filter(x => typeof x === 'string').sort()));
   confere('a sequência do álbum fica com 5 e as cortadas vão para Descartadas', A.nSeq === 5 && A.grupos.some(g => g.cab && g.cab.est === '0' && g.fotos.length === 3));
@@ -145,7 +145,7 @@ const p = i => 'P/f' + i + '.jpg', J = x => JSON.stringify(x);
 
   // só os cortes
   R("comando('editor'); edAceita('cortes')");
-  confere('só os cortes: flag 0 nas duas, ordem e capítulo do José intactos', A.E.flag[p(1)] === 0 && A.E.flag[p(5)] === 0 && J(A.E.albuns.a1.itens) === J(D.estado.albuns.a1.itens) && J(A.E.aj) === AJ);
+  confere('só os cortes: flag 0 nas duas, ordem e capítulo do dono intactos', A.E.flag[p(1)] === 0 && A.E.flag[p(5)] === 0 && J(A.E.albuns.a1.itens) === J(D.estado.albuns.a1.itens) && J(A.E.aj) === AJ);
   R('desfaz()');
   confere('desfazer os cortes', J(A.E.flag) === J(D.estado.flag));
 

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""J.R.J · Arquivo (v3). Servidor local do app novo.
+"""Magnum. Servidor local do app novo.
 
 Só lê as fotos da pasta de prévia; nunca altera foto nem o estado do app antigo.
-O que o José faz aqui mora num arquivo só: _arquivo.json (com cópias em _arquivo_hist/).
+O que o dono faz aqui mora num arquivo só: _arquivo.json (com cópias em _arquivo_hist/).
 Uso:  .venv/bin/python v3/serve.py [pasta_previa] [porta]
 """
 import json, os, sys, time, threading, re, shutil, io, glob
@@ -50,13 +50,13 @@ _cat = {'m': 0, 'b': b''}
 
 
 def catalogo():
-    """O arquivo inteiro, compacto: pastas do José com as fotos, e o que o editor sugeriu (só como sugestão)."""
+    """O arquivo inteiro, compacto: pastas do dono com as fotos, e o que o editor sugeriu (só como sugestão)."""
     p = os.path.join(PREVIA, 'data.js'); m = (os.path.getmtime(p), os.path.getmtime(PREVIA), os.path.getmtime(IMP_JSON) if os.path.exists(IMP_JSON) else 0)
     if _cat['m'] == m: return _cat['b']
     D = data_js(); velho = le_json(os.path.join(PREVIA, '_estado.json'), {}) or {}
     fora = velho.get('fora') or {}
     vaj = velho.get('aj') or {}; vprop = velho.get('prop') or {}; hor = le_json(os.path.join(os.path.dirname(ESTADO), '_arquivo_horizonte.json'), {}) or {}
-    def ea(s, f):   # o giro que o editor propôs, pela regra do app antigo (AJ em app.js): ajuste do José vence, depois ST.prop, depois a curadoria (aj em data.js)
+    def ea(s, f):   # o giro que o editor propôs, pela regra do app antigo (AJ em app.js): ajuste do dono vence, depois ST.prop, depois a curadoria (aj em data.js)
         i = f['id']
         if i in (vaj.get(s) or {}): return []
         a = (vprop.get(s) or {})[i] if i in (vprop.get(s) or {}) else f.get('aj')
@@ -74,10 +74,10 @@ def catalogo():
         sug = set(x for q in us for x in (q.get('ordem') or []))
         ano = str(u.get('ano') or '') or (F[0].get('dt') or '')[:4] or '0000'
         pastas.append({'s': s, 't': os.path.basename((P.get('origem') or u.get('origem') or s).rstrip('/')) or s, 'alb': u.get('titulo') or '', 'ano': ano,
-                       'd': u.get('data') or '', 'lugar': u.get('lugar') or '', 'fora': 0,   # nada fica de fora: as pastas aparecem como estão no SSD
+                       'd': u.get('data') or '', 'lugar': u.get('lugar') or '', 'fora': 0,   # nada fica de fora: as pastas aparecem como estão no disco
                        'f': [[f['id'], f.get('w') or 3, f.get('h') or 2, (f.get('dt') or '')[:16], 1 if f.get('bw') else 0, 1 if f['id'] in sug else 0, f.get('nota') or ''] + ea(s, f) for f in F]})
         pastas[-1].update(__import__('painel').extra(velho, s, F))   # painel de ajuste: giro de 90 e corte propostos (g) e a nota do editor (y), de painel.py
-    tirar =set(le_json(os.path.join(PREVIA, '_arquivo_fora.json'), []) or [])   # pastas duplicadas que o José mandou tirar
+    tirar =set(le_json(os.path.join(PREVIA, '_arquivo_fora.json'), []) or [])   # pastas duplicadas que o dono mandou tirar
     for af in sorted(glob.glob(os.path.join(PREVIA, '*', 'album.json'))):   # pasta com prévia que o índice antigo deixou de fora: entra também
         s = os.path.basename(os.path.dirname(af))
         if s in D['pools'] or s in tirar or re.match(r'^[JTM]_', s): continue
@@ -86,7 +86,7 @@ def catalogo():
         pastas.append({'s': s, 't': os.path.basename((a.get('origem') or s).rstrip('/')) or s, 'alb': '', 'ano': str(a.get('ano') or '') or (a.get('data') or '')[:4] or '0000',
                        'd': a.get('data') or '', 'lugar': '', 'fora': 0,
                        'f': [[f['id'], f.get('w') or 3, f.get('h') or 2, (f.get('dt') or '')[:16], 1 if f.get('bw') else 0, 0, f.get('nota') or ''] for f in F]})
-    imp = le_json(IMP_JSON, {}) or {}          # fotos que o José arrastou para dentro do app
+    imp = le_json(IMP_JSON, {}) or {}          # fotos que o dono arrastou para dentro do app
     for p_ in pastas:
         p_['f'] += [[f['id'], f.get('w') or 3, f.get('h') or 2, (f.get('dt') or '')[:16], 1 if f.get('bw') else 0, 0, f.get('nota') or ''] for f in imp.get(p_['s'], [])]
     pastas.sort(key=lambda x: (x['ano'], x['d'] or x['ano'], x['s']))
@@ -96,7 +96,7 @@ def catalogo():
 
 
 def importa():
-    """Primeira vez: traz o que o José já decidiu no app antigo. O app antigo não é tocado."""
+    """Primeira vez: traz o que o dono já decidiu no app antigo. O app antigo não é tocado."""
     V = le_json(os.path.join(PREVIA, '_estado.json'), {}) or {}
     D = data_js(); nova = V.get('nova') or {}
     validas = set(s + '/' + f['id'] for s, P in D['pools'].items() for f in P['photos'] if not f.get('src') and not re.match(r'^[JTM]_', s))
@@ -112,7 +112,7 @@ def importa():
         for p in fotos: a = ano_pasta.get(p.rsplit('/', 1)[0]) or ''; c[a] = c.get(a, 0) + 1
         return max(c, key=c.get) if c else pad
     def novo(pre): n[0] += 1; return '%s%s%03d' % (pre, format(int(time.time()), 'x'), n[0])
-    # o que o José montou à mão vira tema; o que o editor montou em lote vira sugestão (não entra nos temas dele)
+    # o que o dono montou à mão vira tema; o que o editor montou em lote vira sugestão (não entra nos temas dele)
     meus = V.get('meus') or {}; apag = V.get('meusApagados') or {}; units = V.get('units') or {}
     base = {}
     for k in meus: base.setdefault(re.sub(r'\d$', '', k), []).append(k)
@@ -188,7 +188,7 @@ def foto_de(slug, v, fid):   # a miniatura mora na prévia; a de foto arrastada 
 
 
 def pasta_destino(slug):
-    """A pasta de fotos do lote: a do SSD, se existir com o mesmo nome; senão a de origem."""
+    """A pasta de fotos do lote: a da pasta de fotos, se existir com o mesmo nome; senão a de origem."""
     P = next((x for x in json.loads(catalogo())['pastas'] if x['s'] == slug), None)
     if not P: return None
     if os.environ.get('ARQ_DESTINO'):
@@ -209,7 +209,7 @@ def importa_foto(slug, nome, dados):
     if not nome or os.path.splitext(nome)[1].lower() not in FOTO_EXT: return 400, {'erro': 'tipo', 'msg': 'Só entram fotos (JPG, PNG, TIFF, DNG e outros RAW).'}
     with TRAVA_IMP:
         dest = pasta_destino(slug)
-        if not dest: return 409, {'erro': 'pasta', 'msg': 'A pasta deste lote não está ligada (SSD desconectado?).'}
+        if not dest: return 409, {'erro': 'pasta', 'msg': 'A pasta deste lote não está ligada (disco desconectado?).'}
         sha = hashlib.sha256(dados).hexdigest()
         imp = le_json(IMP_JSON, {}) or {}; L = imp.setdefault(slug, [])
         if any(f.get('sha') == sha for f in L): return 200, {'ok': 1, 'repetida': 1}

@@ -1,7 +1,7 @@
-/* J.R.J · Arquivo (v3) · Editor: a proposta de ordem, capítulos e cortes do álbum fechado.
+/* Magnum · Editor: a proposta de ordem, capítulos e cortes do álbum fechado.
    O editor olhou a sequência e escreveu uma proposta (editor.py, _arquivo_editor.json, GET /editor). Aqui ela aparece
    como prova de contato em papel, anotada a lápis: a ordem proposta, as que ele tiraria riscadas, o porquê à mão.
-   Nada muda até o José aceitar. Aceitar é um faz() só (desfaz com ⌘Z): reordena os itens, põe os capítulos e
+   Nada muda até o dono aceitar. Aceitar é um faz() só (desfaz com ⌘Z): reordena os itens, põe os capítulos e
    corte = flag 0 (a foto continua no álbum, na faixa das descartadas). Nunca mexe em A.E.aj.
    Ganchos fora daqui: o botão data-ac="editor" em barra() e o case 'editor' em comando(). */
 'use strict';
@@ -17,7 +17,7 @@ const edAlbum = () => A.E.albuns[ED.id];
 const edFotos = B => B.itens.filter(x => typeof x === 'string');
 
 /* ---------- a conta: o que a proposta faz com o álbum de agora (função pura, o teste usa) ----------
-   modo: 'tudo' | 'ordem' | 'cortes'. volta: fotos cortadas que o José devolveu.
+   modo: 'tudo' | 'ordem' | 'cortes'. volta: fotos cortadas que o dono devolveu.
    Foto que entrou no álbum depois da proposta fica no fim; foto que saiu do álbum é ignorada. */
 function edPlano(B, flag, P, modo, volta) {
   const no = new Set(edFotos(B)), dev = volta || new Set();
@@ -85,7 +85,7 @@ function edVista() {   // a sequência proposta, com o que mudou no álbum desde
     if (cap.has(p)) pend = cap.get(p);
     const f = A.F.get(p); if (!f || !no.has(p) || F[p] === 2) continue;
     const corte = p in (P.cortes || {}), dev = ED.volta.has(p), ja = F[p] === 0;
-    if (ja && !corte) continue;                       // o José já tinha descartado por conta própria: não é assunto da proposta
+    if (ja && !corte) continue;                       // o dono já tinha descartado por conta própria: não é assunto da proposta
     const fica = !corte || dev;
     L.push({ f, p, corte, dev, ja, fn: (P.base || []).indexOf(p) + 1, n: fica ? ++n : 0, cap: fica ? pend : null, ab: p === P.abertura, nota: corte ? P.cortes[p] : (P.notas || {})[p] || '' });
     if (fica) pend = null;

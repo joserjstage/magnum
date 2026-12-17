@@ -1,6 +1,6 @@
-"""J.R.J · Arquivo (v3) · o laboratório: o envelope do álbum fechado.
+"""Magnum · o laboratório: o envelope do álbum fechado.
 
-O José aprova um álbum e manda para o laboratório em dois envelopes, como no app antigo (revelacao.py):
+O dono aprova um álbum e manda para o laboratório em dois envelopes, como no app antigo (revelacao.py):
   AMPLIAR = as fotos da sequência em alta, refeitas do ORIGINAL, com o ajuste que a lupa mostra.
   REVELAR = o PDF do álbum (uma foto por página), o PDF leve e a folha de contato.
 Tudo sai em <dados>/LABORATORIO/<nome>/ (ou em $ARQ_LAB, para teste). Arquivo: <nome>_<PPP>.jpg, com nome = <PRE>_<ano>_<ALBUM> (conf.py).
@@ -14,12 +14,12 @@ import os, sys, json, time, threading, re, uuid, unicodedata, subprocess, shutil
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import conf
 
-RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))     # ~/dev/jrj-foto, onde moram export.py, hires.py, folha.py
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))     # a raiz do projeto, onde moram export.py, hires.py, folha.py
 GET = ('fila',)
 POST = ('revelar', 'fila')
 TIPOS = ('revelar', 'ampliar')
 VERSAO = {'c': 'cor', 'b': 'pb', 't': 'orig'}   # as três posições do aparelho, nos nomes do export.py
-def ver_editor(f): return 'c'   # foto sem versão escolhida pelo José: a minha cor, como no app antigo. Tem de ser igual a edVer() em lupa.js
+def ver_editor(f): return 'c'   # foto sem versão escolhida pelo dono: a minha cor, como no app antigo. Tem de ser igual a edVer() em lupa.js
 GIRO_LUPA = 1     # a lupa do v3 gira com CSS rotate(-ang), como o app antigo e como export._geometria.
 LIMITE = 60
 PAPEL, TINTA, CINZA, LAR = (246, 244, 239), (29, 26, 21), (125, 118, 106), (226, 86, 27)
@@ -98,7 +98,7 @@ def fontes(S):
 
 
 def acha_orig(S, orig):
-    """o original. Se saiu de onde estava (o Mac vai ser esvaziado), procuro o mesmo arquivo, na mesma pasta, dentro do SSD."""
+    """o original. Se saiu de onde estava procuro o mesmo arquivo, na mesma pasta, dentro das fontes de _config.json."""
     if not orig: return None
     if os.path.isfile(orig): return orig
     F = [f.rstrip('/') for f in fontes(S)]
@@ -106,7 +106,7 @@ def acha_orig(S, orig):
     partes = orig.strip('/').split('/')
     cand += ['/'.join(partes[-n:]) for n in (4, 3, 2) if len(partes) > n]
     for c in list(cand):
-        if re.match(r'\d{4}/', c): cand.append(c[5:])                    # a pasta pode estar no SSD sem o ano na frente
+        if re.match(r'\d{4}/', c): cand.append(c[5:])                    # a pasta pode estar na fonte sem o ano na frente
     for f in F:
         if not os.path.isdir(f): continue
         if f not in _anos or time.time() - _anos[f][0] > 60:
@@ -136,7 +136,7 @@ def destino(S, nome, album):
 
 
 def monta(S, album):
-    """o pedido: as fotos da sequência do álbum, na ordem do José, cada uma com o ajuste e o original."""
+    """o pedido: as fotos da sequência do álbum, na ordem do dono, cada uma com o ajuste e o original."""
     E = S.le_estado(); B = (E.get('albuns') or {}).get(album)
     if not isinstance(B, dict): raise ValueError('Não achei este álbum.')
     if not B.get('alb'): raise ValueError('Feche o lote como álbum antes de mandar para o laboratório.')
@@ -151,8 +151,8 @@ def monta(S, album):
         r = registro(S, slug, fid) if c else None
         if not c or not r: sem.append(x); continue
         a = AJ.get(x) or {}; aj = {k: a[k] for k in ('ang', 'fx', 'v') if a.get(k)}
-        if a.get('ang') is None and c.get('ea'): aj['ang'] = c['ea']    # sem giro do José vale o que o editor propôs (ajDe em lupa.js); o zero do José fica zero
-        __import__('painel').quadro(aj, a, c)                           # giro de 90 e corte: os do José, senão os propostos (dlGeoDe em dials.js)
+        if a.get('ang') is None and c.get('ea'): aj['ang'] = c['ea']    # sem giro do dono vale o que o editor propôs (ajDe em lupa.js); o zero do dono fica zero
+        __import__('painel').quadro(aj, a, c)                           # giro de 90 e corte: os do dono, senão os propostos (dlGeoDe em dials.js)
         f = {'pid': x, 'meu': bool(a), 'slug': slug, 'id': fid, 'w': r.get('w') or c['w'], 'h': r.get('h') or c['h'], 'bw': c['bw'], 'nota': c['nota'], 'web': r.get('web') or 't/' + fid,
              'aj': aj, 'orig': acha_orig(S, r.get('orig')), 'orig0': r.get('orig') or ''}
         if v == 0: desc.append(f)

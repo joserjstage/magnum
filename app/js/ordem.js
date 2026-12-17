@@ -1,5 +1,5 @@
-/* J.R.J · Arquivo (v3) · ordem: a mesa de luz do álbum fechado.
-   Cromos grandes e numerados na ordem do José; arrastar, teclas, capítulos, ordenações prontas e o corte em volumes.
+/* Magnum · ordem: a mesa de luz do álbum fechado.
+   Cromos grandes e numerados na ordem do dono; arrastar, teclas, capítulos, ordenações prontas e o corte em volumes.
    O arrasto, os capítulos (C, renomear, tirar) e o desfazer são os mesmos da grade: aqui só muda a mesa. */
 'use strict';
 
@@ -7,7 +7,7 @@
 const OD_ROM = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX'];
 const odRom = k => OD_ROM[k] || String(k + 1);
 
-/* Mesma regra de limite.py (_grupos). segs: [[titulo, [ids]]] na ordem do José.
+/* Mesma regra de limite.py (_grupos). segs: [[titulo, [ids]]] na ordem do dono.
    Devolve os volumes: cada um é uma lista de [titulo, [ids]]. Nenhum passa de teto; nenhuma foto sai nem entra.
    Custo (teto - tamanho)² por volume, mais `corte` em cada ponta de volume que cai no meio de um capítulo:
    volumes cheios e parecidos, corte de preferência na fronteira do capítulo, sem sobra pequena. */
